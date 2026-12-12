@@ -1,0 +1,12 @@
+ref,cantidad,elemento,nominal_mm,estado,pendiente
+f01,1,frontal,144 × 41 × 6,cartulina / maqueta,apoyo nasal y curvatura
+v01 / v02,2,vanos,52 × 31 cada caja,abertura visible,borde de sellado del lcd
+b01,2,muestra inerte,"espesor 2,4",lámina de ensayo,obtener contorno del proveedor
+j01,4,juntas,"espesor 0,4",reserva de sección,compresión y adhesivo
+r01,2,retenes,"espesor 1,6",reserva de sección,fijación sin carga puntual
+p01 / p02,2,patillas,140 proyectados,perfil común,cierre y reparto de masa
+h01,2,bisagras,pila axial 12,probetas separadas,"insertos, par y fatiga"
+e01,1,bloque de prueba,50 × 8 × 4,"inerte, sin batería",comprobar controles y flex
+c01,1,selector,ø 10 exterior,volumen simulado,saliente y profundidad
+c02,1,pulsador,7 × 4 exterior,volumen simulado,carrera y sellado
+n01,1,apoyo nam,ø 10 / 12 / 14,elegir un tamaño,soporte y señal acústica
