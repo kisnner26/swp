@@ -5,7 +5,10 @@ requiere python 3.11 o superior. desde la raíz del repo:
 ```sh
 python -m pip install -r tools/requirements.txt
 python tools/analyze_rig.py --selftest
+python tools/test_packet.py
 ```
+
+la segunda prueba usa un compilador c++17 local para comprobar dos bloques del serializador del firmware con el lector de python. simula las muestras del adc. queda pendiente compilar para el esp32-s3 y probar el enlace usb real.
 
 mantén la sonda de referencia fija sobre el marcador y usa el nivel 0.8 en las tres capturas. mide el código oscuro de la sonda de señal según [el cableado](../hardware/rig/wiring.md). cambia de posición con el rig detenido.
 
@@ -16,7 +19,7 @@ python tools/analyze_rig.py --port /dev/cu.usbmodemXXX --seconds 60 --save botto
 python tools/analyze_rig.py --top top.bin --center center.bin --bottom bottom.bin --dark D --out results
 ```
 
-la captura envía `S` al abrir y `X` al terminar. sincroniza la lectura con el primer bloque válido de secuencia cero y guarda el archivo al completar una adquisición íntegra. el análisis exige tres archivos distintos y valida magic, cantidad de pares, crc8, códigos adc, continuidad modular de secuencia y cadencia dma. rechaza intervalos o residuos dma mayores a 2 ms respecto de su referencia y tasas medias adc fuera de ±2 %. exige al menos 30 ciclos completos del marcador, una amplitud de 64 códigos y 120 hz ±2 %, con cada semiperíodo dentro de ±10 % del previsto. estos márgenes son criterios del analizador.
+la captura envía `S` al abrir y `X` al terminar. sincroniza la lectura con el primer bloque válido de secuencia cero y guarda el archivo al completar una adquisición íntegra. el análisis exige tres capturas de contenido distinto (sha-256) y valida magic, cantidad de pares, crc8, códigos adc, continuidad modular de secuencia y cadencia dma. rechaza intervalos o residuos dma mayores a 2 ms respecto de su referencia y tasas medias adc fuera de ±2 %. exige al menos 30 ciclos completos del marcador, una amplitud de 64 códigos y 120 hz ±2 %, con cada semiperíodo dentro de ±10 % del previsto. estos márgenes son criterios del analizador.
 
 se reconstruye el tiempo de muestreo a partir de la tasa media dma y se desplaza la señal +50 µs. se interpola cada ciclo a partir del flanco ascendente de referencia sobre una rejilla de 1/24 ms y se promedia por posición. se integra por trapecios la señal corregida por oscuridad para cada inicio circular y ancho hasta 8.333 ms. las ventanas a y b están separadas 8.333 ms. se usa el contraste firmado `(a-b)/(a+b)`. una media bajo el código oscuro o una suma nula invalida la celda.
 
