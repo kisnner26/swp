@@ -24,7 +24,7 @@ function page(name,subtitle,drawing,note){
  const num=String(sections.length+1).padStart(2,'0')
  const content=style+rect(0,0,1440,960,0,'url(#room)',dark)+
  rect(22,19,1396,922,34,'none','#575653')+
- t(63,76,'swp',42)+t(177,72,'/   construcción',21,grey)+t(1376,71,'m–'+num+'     /     rev. 04',20,yellow,'end')+
+ t(63,76,'swp',42)+t(177,72,'/   construcción',21,grey)+t(1376,71,'m–'+num+'     /     rev. '+(sections.length>=6?'05':'04'),20,yellow,'end')+
  line('M62 104H1378 M62 862H1378','#62605c')+
  t(62,164,name,42)+t(1376,159,subtitle,19,grey,'end')+
  drawing+t(62,910,note,19)+t(1376,910,'mm   /   propuesta',18,yellow,'end')
@@ -163,7 +163,49 @@ function photo(name,caption){
  writeFileSync(tmp+name+'.svg',svg)
  return pdf(tmp+name+'.svg',tmp+name+'.pdf')
 }
+const moduleWidth=13.2, moduleLength=16.6
+const interference=moduleWidth-cavity[1]
+assert.equal(interference.toFixed(1),'3.2')
+const pitch=20, y0=465
+const bayHeight=cavity[1]*pitch, pcbHeight=moduleWidth*pitch, pcbWidth=moduleLength*pitch
+page('patilla · interferencia mecánica','ensayo dimensional   /   módulo plano',
+ rect(78,325,744,280,48,'url(#body)')+
+ rect(108,y0-bayHeight/2,682,bayHeight,23,'#161614')+
+ rect(247,y0-pcbHeight/2,pcbWidth,pcbHeight,3,'#494a42',white)+
+ rect(263,382,204,165,6,steel)+
+ rep(8,i=>line('M'+(487+i*10)+' 395v133','#d0b384',3))+
+ rep(2,i=>rect(247,333+232*i,pcbWidth,interference*pitch/2,0,yellow,yellow))+
+ line('M107 365H805M107 565H805',yellow,1,'none','6 4')+
+ dim(247,579,259,323,'16,6')+
+ vertical(333,597,195,237,'13,2')+vertical(365,565,861,800,'10')+
+ t(450,689,'esp32-c3-mini-1    /    16,6 × 13,2 × 2,4',24,white,'middle')+
+ t(450,738,'1,6 de invasión por lado al centrar el módulo',20,yellow,'middle')+
+ info(940,282,'1','conservar el perfil','buscar una solución más estrecha')+
+ info(940,428,'2','revisar la carcasa','17,2 de alto con paredes de 2')+
+ t(988,492,'antes de añadir holguras.',18,grey)+
+ info(940,606,'3','validar con maqueta','comprobar antena, flex y bisagra')+
+ t(988,670,'antes de fijar la sección.',18,grey),
+ 'referencia dimensional de espressif, ficha esp32-c3-mini-1 v2.3. el rectángulo representa el módulo sin placa base.')
+page('gafas, estuche y app','funciones propuestas   /   concepto 05',
+ g('translate(115 287) scale(.93)',profile(false))+
+ line('M250 295L399 249H534 M120 295L208 249H362',grey,12)+
+ circle(347,265,12,steel,yellow)+rect(292,273,22,7,3,yellow,yellow)+
+ rect(520,249,400,141,47,'url(#body)')+rect(540,261,360,97,38,'#302e2c')+
+ rect(776,355,85,27,9,'#141414')+line('M786 368h12l3 -8 6 16 6 -12 5 4h29',yellow,2)+
+ rect(1125,202,136,224,25,'url(#body)')+rect(1134,212,118,204,19,'#212220')+
+ rep(3,i=>rect(1145,268+42*i,96,32,12,'#333431')+circle(1162,284+42*i,6,i===0?yellow:grey))+
+ t(1150,247,'swp',20)+
+ line('M419 321H491 M947 321H1090',yellow,2,'none','6 7')+
+ info(80,498,'1','gafas','rueda para elegir el perfil')+
+ info(536,498,'2','estuche','pantalla y módulos de prueba')+
+ info(976,498,'3','app propia','configuración y permisos')+
+ t(128,573,'botón para dictar al pc',18,grey)+t(584,573,'infrarrojo, nfc y sensores',18,grey)+t(1024,573,'revisión del texto dictado',18,grey)+
+ line('M83 656H1355','#68645e')+
+ t(84,728,'girar para elegir    /    pulsar para confirmar    /    mantener para dictar',29,yellow)+
+ t(84,790,'probar los controles con una maqueta desconectada antes de repartir electrónica y batería.',21),
+ 'la sincronía óptica conserva prioridad. las herramientas son opcionales y su consumo sigue sin medir.')
 const pages=sections.map(n=>pdf(dest+n+'.svg',tmp+'m'+n+'.pdf'))
 pages.unshift(photo('conjunto','swp    /    montaje por subconjuntos'))
 pages.splice(4,0,photo('bisagra','swp    /    articulación y control'))
+pages.splice(7,0,photo('multiherramienta','swp    /    concepto 05 · gafas y estuche'))
 run('pdfunite',[...pages,dest+'ajuste.pdf',dest+'construccion.pdf'])
