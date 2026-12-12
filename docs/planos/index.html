@@ -22,18 +22,19 @@ footer{padding:14px 0 24px;color:#a5bacb;justify-content:space-between}
 </style>
 <header>
 <nav aria-label="planos">
-<button>01 montura</button><button>02 despiece</button><button>03 banco óptico</button>
+<button>01 montura</button><button>02 despiece</button><button>03 banco óptico</button><button>04 dictado</button>
 </nav>
 <nav aria-label="vista"><button id="zoom" aria-pressed="false">ampliar</button><button id="labels" aria-pressed="true">anotaciones</button><a id="save">guardar svg</a></nav>
 </header>
 <main tabindex="0" aria-label="plano desplazable"></main>
-<footer><span id="caption" aria-live="polite"></span><span>swp &nbsp; / &nbsp; revisión 01</span></footer>
+<footer><span id="caption" aria-live="polite"></span><span>swp &nbsp; / &nbsp; revisión 02</span></footer>
 <script>
 const ink='#e1ecf5', blue='#6bbdff', muted='#9db1c4', edge='#899eae';
-const titles=['montura','despiece','banco óptico'];
+const titles=['montura','despiece','banco óptico','dictado discreto'];
 const notes=['cotas propuestas en mm · falta validar el ajuste y el tamaño de las celdas',
 'separación ilustrativa · falta comprobar espacio, peso y cableado',
-'protocolo de medición · faltan las tres capturas físicas'];
+'protocolo de medición · faltan las tres capturas físicas',
+'micrófono de contacto propuesto · reconocimiento y privacidad acústica sin verificar'];
 const txt=(x,y,s,size=18,c=ink,anchor='start',font='Menlo, monospace')=>
   `<text x="${x}" y="${y}" font-family="${font}" font-size="${size}" fill="${c}" text-anchor="${anchor}">${s}</text>`;
 const path=(d,c=edge,fill='none',w=1.5,dash='')=>
@@ -49,11 +50,11 @@ const defs=`<defs>
 <linearGradient id="glass" x2="1" y2=".6"><stop stop-color="#101d30"/><stop offset=".28" stop-color="#254c71"/><stop offset=".3" stop-color="#386690"/><stop offset=".43" stop-color="#294e71"/><stop offset=".435" stop-color="#254766"/><stop offset=".46" stop-color="#244563"/><stop offset=".465" stop-color="#1a3551"/><stop offset=".79" stop-color="#102338"/><stop offset="1" stop-color="#224969"/></linearGradient>
 </defs>`;
 const title=(i)=>txt(62,67,'swp',42,ink,'start','Helvetica Neue, sans-serif')+
-txt(179,62,'/   estudio de forma',19,muted)+txt(1378,61,'fase 0    /    0'+(i+1)+' — 03',18,blue,'end')+
+txt(179,62,'/   estudio de forma',19,muted)+txt(1378,61,'fase 0    /    0'+(i+1)+' — 04',18,blue,'end')+
 path('M62 94H1378M62 870H1378','#42576b', 'none',1)+
 txt(62,151,titles[i],42,ink,'start','Helvetica Neue, sans-serif')+
 txt(1378,147,i===2?'ensayo propuesto':'concepto   /   sin escala',17,muted,'end')+
-txt(62,923,notes[i],18,ink)+txt(1378,923,'swp   /   r.01',17,blue,'end');
+txt(62,923,notes[i],18,ink)+txt(1378,923,'swp   /   r.02',17,blue,'end');
 const dim=(x1,x2,y,ref,label)=>path(`M${x1} ${ref}V${y-10}M${x2} ${ref}V${y-10}M${x1} ${y}H${x2}`,blue,'none',1)+
 path(`M${x1} ${y}l11 -4v8z M${x2} ${y}l-11 -4v8z`,blue,blue)+txt((x1+x2)/2,y-12,label,19,blue,'middle');
 const call=(x,y,x2,y2,s,anchor='start')=>dot(x,y)+path(`M${x} ${y}L${x2} ${y2}h${anchor==='start'?20:-20}`,blue,'none',1.3)+txt(x2+(anchor==='start'?30:-30),y2+6,s,18,ink,anchor);
@@ -128,8 +129,40 @@ function sheetThree(labels){
  txt(62,816,'sonda móvil a 1–2 mm del vidrio   /   tres tomas de 60 s',18,ink)+
  txt(1378,845,'pines esquemáticos · ver divisores en wiring.md',15,muted,'end'):'');
 }
+function sheetFour(labels){
+ const ear=path('M510 490 C480 454 474 379 497 345 C535 283 653 279 691 356 C728 432 677 499 654 558 C637 614 591 628 569 592 C551 561 569 530 531 517',edge,'#172635',2.5)+
+ path('M499 409 C498 296 678 288 682 398 C686 458 650 475 632 531 Q596 598 580 550 M539 396 Q585 334 636 386 C664 424 624 451 607 477 Q606 508 578 499 Q550 494 565 463 Q588 426 535 428 M597 382 Q611 433 586 446 M619 348 L600 383',edge,'none',2)+
+ path('M556 454 Q529 464 545 485 Q554 491 565 483 M526 396 Q522 375 546 354 M565 603Q606 659 656 601','#4c667b');
+ const pad=path('M751 387 Q801 413 768 474 L752 514','#8da6bb','none',23)+
+ path('M751 387 Q801 413 768 474 L752 514','#1f3346','none',19)+
+ path('M753 392 Q794 414 764 473 L752 514',blue,'none',2,'6 6')+
+ dot(749,523,46,blue,'none')+dot(749,523,36,ink,'url(#body)')+dot(749,523,24,blue,'#214368')+
+ dot(749,523,14,blue,'#0d161f')+dot(749,523,8,blue);
+ const cut=box(1003,334,219,167,32,'url(#body)',ink)+box(1025,350,173,132,20,'#101e2b')+
+ box(1052,368,123,23,5,'#285476',blue)+box(1073,392,80,42,5,'#374c5e',ink)+
+ path('M1091 434V458H1136V434',blue,'#235c86')+
+ path('M1035 481Q1036 446 1062 446H1164Q1190 446 1191 481V513H1035Z',blue,'url(#glass)')+
+ path('M963 513H1268V543H963','#6f8ca1','#283b4a')+path('M963 513H1268',ink,'none',3)+
+ path('M1003 380H944V319',blue,'none',4);
+ const flow=['micrófono nam','audio usb al pc','texto local','revisar y enviar'];
+ return ear+group('translate(79 277) scale(.70)',arm())+pad+cut+
+ path('M795 523L1003 359 M795 523L1003 495','#537995','none',1,'6 7')+
+ path('M62 658H1378','#415264')+
+ (labels?txt(62,212,'a  /  patilla con apoyo flexible',17,muted)+
+ call(400,306,353,413,'pulsar al dictar','end')+
+ call(750,524,682,637,'contacto detrás de la oreja','end')+
+ txt(920,212,'b  /  sección del sensor',17,muted)+
+ call(1102,378,1160,279,'preamplificador')+
+ call(1143,412,1227,391,'cápsula')+
+ call(1161,476,1239,467,'silicona')+
+ call(1144,529,1209,588,'piel')+
+ txt(62,702,'c  /  flujo propuesto',17,muted)+
+ repeat(4,i=>txt(66+336*i,756,flow[i],23,ink,'start','Helvetica Neue, sans-serif')+
+ (i<3?path('M'+(292+336*i)+' 749h73m-10 -6l10 6 -10 6',blue):''))+
+ txt(65,817,'“revisa el diff y agrega una prueba”',20,blue)+txt(1378,817,'destino  /  claude o codex',17,muted,'end'):'');
+}
 function render(i,labels=true){
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960" role="img" aria-label="${titles[i]}"><title>${titles[i]}</title><desc>${notes[i]}</desc>${defs}<rect width="1440" height="960" fill="#0d161f"/><rect width="1440" height="960" fill="url(#grid)"/>${title(i)}${[sheetOne,sheetTwo,sheetThree][i](labels)}</svg>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960" role="img" aria-label="${titles[i]}"><title>${titles[i]}</title><desc>${notes[i]}</desc>${defs}<rect width="1440" height="960" fill="#0d161f"/><rect width="1440" height="960" fill="url(#grid)"/>${title(i)}${[sheetOne,sheetTwo,sheetThree,sheetFour][i](labels)}</svg>`;
 }
 const main=document.querySelector('main'),tabs=[...document.querySelectorAll('nav:first-child button')];
 const zoom=document.querySelector('#zoom'),labels=document.querySelector('#labels'),save=document.querySelector('#save');
@@ -147,6 +180,6 @@ function show(i){
 tabs.forEach((tab,i)=>tab.onclick=()=>show(i));
 labels.onclick=()=>{annotated=!annotated;labels.setAttribute('aria-pressed',annotated);show(active)};
 zoom.onclick=()=>{const large=main.classList.toggle('large');zoom.setAttribute('aria-pressed',large);zoom.textContent=large?'ajustar':'ampliar'};
-show(0);
+show(location.hash==="#dictado" ? 3 : 0);
 </script>
 </html>
