@@ -10,6 +10,18 @@ solo fase 0 autorizada. cada fase posterior requiere «continue» explícito ade
 |4 · integración|orquestador|repetir gate óptico con gafas, contenido móvil y jitter real. validar cambio de pantalla, suspensión y pérdida de enlace sin exponer contenido por accidente.|
 |5 · distribución|orquestador|probar instalación developer id notarizada con hardened runtime, permisos y desinstalación en mac limpio. bloquear venta hasta verificar seguridad, radio y transporte.|
 
+## validación del alcance ampliado
+
+el gate 0 mide únicamente viabilidad óptica. cada función adicional necesita evidencia propia. estas pruebas son propuestas para fases posteriores.
+
+| área | prueba antes de integrarla |
+|---|---|
+| mecánica | comprobar la escala de la plantilla, el cierre de ambas patillas, los salientes del selector y el volumen del módulo con piezas inertes. registrar interferencias. |
+| dictado | comparar murmullo y susurro con frases de programación en español. registrar errores de transcripción, palabras entendidas por terceros y detección de voz por separado. |
+| app propia | ensayar emparejamiento, calibración, selección de perfiles y revocación de permisos. verificar que cancelar el borrador no envía texto al agente. |
+| estuche | probar cada accesorio en equipos propios. medir consumo, temperatura y variación del error de sincronía al activar o retirar el módulo. |
+| integración | desconectar por separado app, gafas y estuche. verificar el comportamiento previsto en la [arquitectura](docs/architecture.md) antes de usar contenido sensible. |
+
 ## contratos de fase 0
 - mac/Pattern (orquestador). pantalla principal, marcador x=0 de un píxel físico a toda altura, blanco en A, negro en inversa. referencia fija arriba. 1/2/3 = 0.2/0.5/0.8. escape sale. xcodebuild -project mac/Pattern/Pattern.xcodeproj -scheme Pattern -configuration Release CODE_SIGNING_ALLOWED=NO build.
 - firmware/rig y hardware/rig/wiring.md (sol rig). esp32-s3 devkitc-1 usb nativo serial/jtag, adc1 gpio1 referencia y gpio2 señal, dos opt101, 20 000 conversiones/s alternas dma, 10 000 pares/s. documentar protección, calibración y procedimiento. cd firmware/rig && pio run.

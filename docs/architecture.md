@@ -1,6 +1,20 @@
 # swp · arquitectura y gate 0
 
-## hipótesis de producto
+## alcance del sistema
+
+swp busca que una persona pueda trabajar con su mac en un espacio compartido, controlar qué ventana se ve, dictar una instrucción sin hablar a volumen normal y manejar herramientas de escritorio desde las gafas. la [arquitectura funcional](planos/r06/08-sistema.svg) reparte el trabajo entre tres piezas. el recorrido siguiente describe el diseño propuesto.
+
+| componente | responsabilidad | si se pierde el enlace |
+|---|---|---|
+| gafas | sincronizar los obturadores, seleccionar perfiles con la rueda y activar el micrófono de contacto al mantener pulsado el botón | indicar pérdida de sincronía y detener el dictado |
+| app complementaria y mac | gestionar emparejamiento, batería, permisos y calibración. procesar la ventana en el mac y presentar la transcripción local para revisión | ocultar la ventana protegida y conservar el texto sin enviarlo |
+| estuche modular | alojar pantalla y accesorios intercambiables para infrarrojos en equipos propios, etiquetas nfc de inventario y sensores de banco | suspender la acción del accesorio sin interrumpir la función óptica |
+
+la prueba de [dictado](planos/dictado.md) empieza con audio usb externo. el envío a claude o codex requeriría confirmación. la transcripción local y el procesamiento posterior por el agente son etapas distintas. las mediciones de audibilidad son independientes del gate óptico.
+
+la [revisión mecánica 06](planos/r06/README.md) deja abiertos el plegado, el anclaje y el espacio para electrónica. antes de integrar accesorios hay que comparar la sincronía óptica con y sin actividad de audio y radio. el [plan de validación](../PLAN.md) describe las pruebas pendientes.
+
+## hipótesis óptica
 
 ventana elegida → textura lineal → par metal → panel a 120 Hz → obturador global. en el diseño futuro, capturar una vez por par y retener la misma textura hasta terminarlo. para luminancia normalizada L, usar A = 0.5 + k(L − 0.5), 0 ≤ k ≤ 1, y B = 1 − A. codificar a srgb tras invertir. la media aritmética es 0.5. la cancelación perceptual requiere tiempos simétricos y respuesta adecuada del panel, ambos sin verificar.
 
