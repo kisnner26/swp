@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Capture and analyze the phase 0 optical rig."""
 import argparse
+import hashlib
 import io
 import json
 import math
@@ -317,8 +318,13 @@ def write_heatmaps(out, maps, summary, threshold):
 
 
 def analyze(paths, dark, out, threshold, min_width_ms, fraction):
-    if len({(path.stat().st_dev, path.stat().st_ino) for path in paths}) != len(POSITIONS):
-        raise InvalidCapture("se requieren tres archivos de captura distintos")
+    fingerprints = {}
+    for position, path in zip(POSITIONS, paths, strict=True):
+        with path.open("rb") as source:
+            digest = hashlib.file_digest(source, "sha256").hexdigest()
+        if digest in fingerprints:
+            raise InvalidCapture(f"{position} y {fingerprints[digest]} repiten la misma captura")
+        fingerprints[digest] = position
     maps, captures = [], {}
     for position, path in zip(POSITIONS, paths, strict=True):
         try:
@@ -380,6 +386,13 @@ def selftest():
         assert all((root / "pass" / f"{position}.png").stat().st_size > 0 for position in POSITIONS)
         assert json.loads((root / "pass" / "summary.json").read_text()) == outcome
 
+        captures[-1].write_bytes(captures[0].read_bytes())
+        try:
+            analyze(captures, 200, root / "duplicate", 0.6, 2.5, 0.7)
+        except InvalidCapture as exc:
+            assert "misma captura" in str(exc)
+        else:
+            raise AssertionError("se aceptó una copia de la primera toma")
         captures[-1].write_bytes(synthetic_capture(2500, contrast=0.4))
         outcome = analyze(captures, 200, root / "fail", 0.6, 2.5, 0.7)
         assert not outcome["passed"] and outcome["best_common_window"] is None, outcome
