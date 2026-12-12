@@ -9,3 +9,4 @@ results/
 __pycache__/
 xcuserdata/
 .DS_Store
+firmware/rig/sdkconfig.rig
