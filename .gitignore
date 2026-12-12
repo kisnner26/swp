@@ -1,0 +1,11 @@
+.venv/
+.uv/
+.platformio/
+.pio/
+.build/
+*.log
+*.bin
+results/
+__pycache__/
+xcuserdata/
+.DS_Store
