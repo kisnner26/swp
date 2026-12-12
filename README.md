@@ -6,7 +6,15 @@ gafas de obturación activa para trabajar en público. el objetivo es que puedas
 
 [planos en pdf](docs/planos/swp.pdf) · [arquitectura](docs/architecture.md) · [ensayo de dictado](docs/planos/dictado.md)
 
-## taller · revisión 04
+## concepto 05 · gafas multifunción
+
+![render conceptual de gafas con selector físico y estuche modular](docs/planos/multiherramienta.png)
+
+la rueda de la patilla seleccionaría perfiles. una pulsación confirmaría la acción y mantener el botón activaría el dictado. el estuche alojaría la pantalla y accesorios para controlar equipos propios por infrarrojos, leer etiquetas nfc de inventario o conectar sensores de banco. la app gestionaría permisos y perfiles. son funciones propuestas, inspiradas en el [flipper zero](https://flipper.net/products/flipper-zero).
+
+el [esp32-c3-mini-1 de referencia](https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf) mide 13,2 × 16,6 × 2,4 mm. en posición plana supera en 3,2 mm el ancho disponible de 10 mm. comparar una placa más estrecha con una carcasa mayor antes de seleccionar componentes. quedan pendientes autonomía, disipación, radio y sincronía con las herramientas activas.
+
+## taller · revisiones 04 y 05
 
 [dossier de construcción](docs/planos/taller/construccion.pdf) · [plantilla a4 al 100 %](docs/planos/taller/ajuste.pdf)
 
