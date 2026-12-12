@@ -6,6 +6,14 @@ gafas de obturación activa para trabajar en público. el objetivo es que puedas
 
 [planos en pdf](docs/planos/swp.pdf) · [arquitectura](docs/architecture.md) · [ensayo de dictado](docs/planos/dictado.md)
 
+## planos mecánicos · revisión 06
+
+[15 svg y datos de curvas](docs/planos/r06/cristal-06.zip) · [11 láminas en pdf](docs/planos/r06/cristal-06.pdf) · [plantilla a4](docs/planos/r06/plantilla-a4.pdf) · [guía cad](docs/planos/r06/README.md)
+
+![frente y patilla de la montura ahumada](docs/planos/r06/conjunto.png)
+
+el frontal nominal mide 144 × 41 mm. la lámina 05 muestra la interferencia de las patillas al plegarse. la 07 plantea una probeta para evaluar el giro antes de definir el anclaje. quedan pendientes la validación óptica y el ajuste físico.
+
 ## concepto 05 · gafas multifunción
 
 ![render conceptual de gafas con selector físico y estuche modular](docs/planos/multiherramienta.png)
