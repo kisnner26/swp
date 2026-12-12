@@ -87,7 +87,8 @@ main.large .drawing{width:max(150%,1080px)}
 <select id="drawing" aria-label="elegir lámina"></select>
 <button class="glass" id="next" aria-label="lámina siguiente">›</button>
 </div>
-<a href="taller/ajuste.pdf" download>plantilla a4 · 1:1</a>
+<a href="r06/cristal-06.zip" download>svg + cad · rev. 06</a>
+<a href="r06/plantilla-a4.pdf" download>plantilla a4 · 1:1</a>
 </section>
 <main tabindex="0" aria-label="vista del producto">
 <div class="scene">
@@ -260,7 +261,21 @@ function describe(index){
  find('p').textContent=body;
 }
 pins.forEach((pin,n)=>pin.onclick=()=>describe(pin.getAttribute('aria-pressed')==='true'?-1:n));
+const revisionSix=[
+ ['01-conjunto','01 · conjunto','elevación exterior y perfil de la montura ahumada'],
+ ['02-frontal','02 · frontal','144 × 41 mm · pivotes separados 132 mm'],
+ ['03-vano','03 · vano','52 × 31 mm · coordenadas de las curvas'],
+ ['04-patilla','04 · patilla','140 mm proyectados · sección a–a'],
+ ['05-planta','05 · plegado','interferencia prevista al plegar en un mismo plano'],
+ ['06-optica','06 · óptica','sección local del asiento · pendiente de proveedor'],
+ ['07-bisagra','07 · bisagra','probeta independiente · medidas propuestas'],
+ ['08-sistema','08 · arquitectura','interfaces ópticas, acústicas y de control'],
+ ['09-contacto','09 · apoyo nam','diámetros de prueba · soporte pendiente'],
+ ['10-piezas','10 · piezas','inventario de la maqueta mecánica'],
+ ['11-plantilla','11 · plantilla','imprime el pdf a4 al 100 % y verifica la escala']
+];
 const sheets=[
+ ...revisionSix.map(([file,label,note])=>['r06/'+file+'.svg',label,note]),
  ['multiherramienta.png','sistema · concepto 05','gafas, estuche y app propia · propuesta de producto'],
  ['taller/08.svg','08 · funciones','reparto propuesto de controles y herramientas'],
  ['taller/07.svg','07 · espacio','el módulo de referencia excede el hueco en 3,2 mm'],
@@ -275,9 +290,16 @@ const sheets=[
  ['taller/ajuste.svg','plantilla a4','imprimir el pdf al 100 % y medir la barra de 100 mm']
 ];
 const drawing=find('#drawing');
-sheets.forEach(([,name],n)=>drawing.add(new Option(name,n)));
+const groups=['rev. 06 · planos mecánicos','rev. 04–05 · estudios anteriores'].map(label=>{
+ const group=document.createElement('optgroup');
+ group.label=label;
+ drawing.append(group);
+ return group;
+});
+sheets.forEach(([,name],n)=>groups[Number(n>=revisionSix.length)].append(new Option(name,n)));
 function drawSheet(){
  const [src,name,note]=sheets[drawing.selectedIndex];
+ find('.pdf').href=drawing.selectedIndex<revisionSix.length?'r06/cristal-06.pdf':'taller/construccion.pdf';
  const image=new Image();
  image.className='drawing'+(src.endsWith('svg')?' vector':'');
  image.src=src;
