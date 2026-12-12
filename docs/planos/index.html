@@ -56,19 +56,39 @@ p{margin:0;line-height:1.45;color:var(--muted);max-width:44ch}
  #detail{padding:20px;border-radius:22px}
  .actions{font-size:14px}
  .actions>*{padding:0 12px}
- main>svg{width:840px}
+ main>svg{width:100%}
 }
 @media(prefers-reduced-motion:reduce){button,a{transition:none}}
 @media print{@page{size:landscape;margin:0}header,footer,.pin{display:none}main,main.large>svg,main>svg{width:100%;border:none}}
+body{grid-template-columns:minmax(0,1fr)}
+#stage,main,#taller .row,#drawing{min-width:0}
+#taller .row{max-width:100%}
+#taller button{padding:0}
+#taller{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2% 16px;flex-wrap:wrap}
+#taller select{font:inherit;padding:0 10px;height:44px;color:white;background:#2e2e2c;border:1px solid var(--line);border-radius:18px;max-width:100%}
+#taller a{color:var(--accent)}
+main .drawing{width:100%;display:block}
+main.large .drawing{width:max(150%,1080px)}
+@media(max-width:900px){nav button{padding:0 7px}nav{gap:0}}
+@media(max-width:760px){nav{display:grid;grid-template-columns:repeat(3,1fr);border-radius:26px}nav button{font-size:14px}#taller{justify-content:center}}
+@media print{#taller{display:none}}
 </style>
 <div id="stage">
 <header>
 <strong>swp</strong>
 <nav class="glass" aria-label="vistas">
-<button>diseño</button><button>montura</button><button>despiece</button><button>banco</button><button>dictado</button>
+<button>diseño</button><button>montura</button><button>despiece</button><button>banco</button><button>dictado</button><button>taller</button>
 </nav>
 <a class="glass pdf" href="swp.pdf" download aria-label="descargar planos en pdf">pdf<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg></a>
 </header>
+<section id="taller" hidden aria-label="láminas de construcción">
+<div class="row">
+<button class="glass" id="prev" aria-label="lámina anterior">‹</button>
+<select id="drawing" aria-label="elegir lámina"></select>
+<button class="glass" id="next" aria-label="lámina siguiente">›</button>
+</div>
+<a href="taller/ajuste.pdf" download>plantilla a4 · 1:1</a>
+</section>
 <main tabindex="0" aria-label="vista del producto">
 <div class="scene">
 <img src="cristal.png" alt="propuesta de gafas con montura transparente ahumada, lentes de espejo, bisagra de metal y apoyo negro detrás de la oreja" width="1536" height="1024">
@@ -240,9 +260,46 @@ function describe(index){
  find('p').textContent=body;
 }
 pins.forEach((pin,n)=>pin.onclick=()=>describe(pin.getAttribute('aria-pressed')==='true'?-1:n));
+const sheets=[
+ ['conjunto.png','vista desmontada','render conceptual · posición relativa de los subconjuntos'],
+ ['taller/01.svg','01 · frontal','144 × 41 mm · geometría propuesta para la maqueta'],
+ ['taller/02.svg','02 · patilla','comprobar el hueco con un bloque de prueba'],
+ ['taller/03.svg','03 · asiento lcd','sustituir la reserva óptica por el espesor real'],
+ ['bisagra.png','detalle cromado','render conceptual · la tornillería es ilustrativa'],
+ ['taller/04.svg','04 · bisagra','juego diametral propuesto para una probeta'],
+ ['taller/05.svg','05 · apoyos','tres diámetros para comparar sobre una maqueta'],
+ ['taller/06.svg','06 · montaje','secuencia de construcción sin electrónica'],
+ ['taller/ajuste.svg','plantilla a4','imprimir el pdf al 100 % y medir la barra de 100 mm']
+];
+const drawing=find('#drawing');
+sheets.forEach(([,name],n)=>drawing.add(new Option(name,n)));
+function drawSheet(){
+ const [src,name,note]=sheets[drawing.selectedIndex];
+ const image=new Image();
+ image.className='drawing'+(src.endsWith('svg')?' vector':'');
+ image.src=src;
+ image.alt=name+' · '+note;
+ main.replaceChildren(image);
+ main.scrollTo(0,0);
+ find('#caption').textContent=note;
+ save.href=src;
+ save.download=src.split('/').pop();
+ save.textContent=src.endsWith('svg')?'guardar svg':'guardar png';
+}
+drawing.onchange=drawSheet;
+function step(by){
+ drawing.selectedIndex=(drawing.selectedIndex+by+sheets.length)%sheets.length;
+ drawSheet();
+}
+find('#prev').onclick=()=>step(-1);
+find('#next').onclick=()=>step(1);
 function show(i){
  active=i;
- const hero=i===0;
+ const hero=i===0, workshop=i===5;
+ find('#taller').hidden=!workshop;
+ labels.hidden=workshop;
+ find('.pdf').href=workshop?'taller/construccion.pdf':'swp.pdf';
+ save.textContent='guardar svg';
  stage.classList.toggle('hero',hero);
  tabs.forEach((tab,n)=>tab.setAttribute('aria-pressed',n===i));
  detail.hidden=!hero;
@@ -254,6 +311,8 @@ function show(i){
  if(hero){
    main.replaceChildren(scene);
    describe(-1);
+ }else if(workshop){
+   drawSheet();
  }else{
    const svg=render(i-1,annotated);
    main.innerHTML=svg;
@@ -263,7 +322,7 @@ function show(i){
  }
  main.scrollTo(0,0);
 }
-const routes=['diseño','montura','despiece','banco','dictado'];
+const routes=['diseño','montura','despiece','banco','dictado','taller'];
 tabs.forEach((tab,i)=>tab.onclick=()=>{location.hash=routes[i]});
 labels.onclick=()=>{
  annotated=!annotated;
