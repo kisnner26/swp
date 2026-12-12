@@ -1,50 +1,35 @@
-# swp · selective window privacy
+# swp · gafas multifunción para trabajar en público
 
-gafas de obturación activa para trabajar en público. el objetivo es que puedas leer una ventana seleccionada en tu mac y dictar instrucciones a claude o codex con un murmullo.
+swp combina gafas de obturación activa, una app propia y un estuche modular. el objetivo es poder programar en una biblioteca o un espacio compartido, leer una ventana del mac con privacidad y dictar instrucciones a un agente sin hablar a volumen normal.
 
-![captura del visor interactivo de la montura con acabado de espejo](docs/planos/visor.png)
+![concepto de las gafas con rueda lateral, estuche con pantalla y módulo extraíble](docs/planos/multiherramienta.png)
 
-[planos en pdf](docs/planos/swp.pdf) · [arquitectura](docs/architecture.md) · [ensayo de dictado](docs/planos/dictado.md)
+**fase 0 · validación óptica pendiente.** la imagen muestra el concepto industrial. falta demostrar cuánto contraste recuperan las gafas y qué parte del murmullo entiende una persona cercana. no usar con información confidencial.
 
-## planos mecánicos · revisión 06
+## cómo se usaría
 
-[15 svg y datos de curvas](docs/planos/r06/cristal-06.zip) · [11 láminas en pdf](docs/planos/r06/cristal-06.pdf) · [plantilla a4](docs/planos/r06/plantilla-a4.pdf) · [guía cad](docs/planos/r06/README.md)
+- **privacidad visual.** eliges una ventana en el mac. la pantalla alterna la imagen y su complemento a 120 hz. los obturadores se sincronizan para que puedas leerla. la protección prevista no cubre capturas de software ni cámaras rápidas.
+- **dictado discreto.** mantienes pulsada la patilla y murmuras una instrucción. un micrófono de contacto detrás de la oreja recoge la señal. revisas la transcripción local antes de enviarla a claude o codex.
+- **controles y app.** giras la rueda para elegir un perfil y pulsas para confirmar. la app reúne emparejamiento, batería, permisos y calibración.
+- **estuche modular.** la pantalla y los accesorios intercambiables permiten ampliar el sistema con control infrarrojo de equipos propios, lectura de etiquetas nfc de inventario y sensores de banco.
 
-![frente y patilla de la montura ahumada](docs/planos/r06/conjunto.png)
+[arquitectura](docs/architecture.md) · [plan de validación](PLAN.md) · [ensayo de dictado](docs/planos/dictado.md)
 
-el frontal nominal mide 144 × 41 mm. la lámina 05 muestra la interferencia de las patillas al plegarse. la 07 plantea una probeta para evaluar el giro antes de definir el anclaje. quedan pendientes la validación óptica y el ajuste físico.
+## taller · cristal 06
 
-## concepto 05 · gafas multifunción
+abre [el visor](docs/planos/index.html) en local y selecciona **taller** para recorrer los planos, ampliar detalles y guardar cada svg. esta captura muestra el espacio disponible para electrónica en la patilla.
 
-![render conceptual de gafas con selector físico y estuche modular](docs/planos/multiherramienta.png)
+![captura del taller con la sección transversal de la patilla y sus cotas](docs/planos/visor.png)
 
-la rueda de la patilla seleccionaría perfiles. una pulsación confirmaría la acción y mantener el botón activaría el dictado. el estuche alojaría la pantalla y accesorios para controlar equipos propios por infrarrojos, leer etiquetas nfc de inventario o conectar sensores de banco. la app gestionaría permisos y perfiles. son funciones propuestas, inspiradas en el [flipper zero](https://flipper.net/products/flipper-zero).
+[11 láminas en pdf](docs/planos/r06/cristal-06.pdf) · [15 svg, curvas e inventario](docs/planos/r06/cristal-06.zip) · [plantilla a4 a escala real](docs/planos/r06/plantilla-a4.pdf) · [guía para cad](docs/planos/r06/README.md)
 
-el [esp32-c3-mini-1 de referencia](https://documentation.espressif.com/esp32-c3-mini-1_datasheet_en.pdf) mide 13,2 × 16,6 × 2,4 mm. en posición plana supera en 3,2 mm el ancho disponible de 10 mm. comparar una placa más estrecha con una carcasa mayor antes de seleccionar componentes. quedan pendientes autonomía, disipación, radio y sincronía con las herramientas activas.
+las medidas son propuestas para una maqueta pasiva. quedan por resolver el [plegado de las patillas](docs/planos/r06/05-planta.svg) y el [espacio para el módulo de control](docs/planos/taller/07.svg).
 
-## taller · revisiones 04 y 05
+## qué se puede probar hoy
 
-[dossier de construcción](docs/planos/taller/construccion.pdf) · [plantilla a4 al 100 %](docs/planos/taller/ajuste.pdf)
+[pattern](mac/Pattern) genera el estímulo de prueba en macos. lee las [precauciones por destellos](docs/safety.md) antes de abrirlo. el [analizador](tools/README.md) evalúa tres capturas del [banco óptico](hardware/rig/wiring.md). el repositorio incluye el serializador del rig. el firmware completo sigue pendiente de compilación.
 
-imprime la plantilla sin ajustar a página. comprueba la barra de 100 mm con una regla antes de recortar. las cotas son propuestas para una maqueta pasiva. los renders ilustran la forma y el acabado. para las medidas de la maqueta usa las láminas m–01 a m–06.
-
-para regenerar las láminas y ambos pdf, ejecuta `node tools/planos.mjs` desde la raíz con librsvg y poppler instalados.
-
-## app complementaria
-
-las gafas tendrán su propia app. la propuesta reúne emparejamiento, batería, calibración y controles de privacidad. para dictar, mantendrás pulsada la patilla y revisarás el texto antes de enviarlo al agente. la app está en diseño.
-
-## estado del prototipo
-
-fase 0. el visor muestra un render conceptual. quedan por medir el contraste recuperado en tres zonas de la pantalla y la audibilidad del murmullo. evita usar el prototipo con información confidencial.
-
-- abre `docs/planos/index.html` en local para explorar la montura y los cuatro planos iniciales y la pestaña taller.
-- [pattern](mac/Pattern) genera el patrón de ensayo en macos. lee las [precauciones por destellos](docs/safety.md) antes de ejecutarlo.
-- el [analizador](tools/README.md) procesa las capturas ópticas. el repositorio incluye el serializador del [banco de pruebas](hardware/rig/wiring.md). el firmware completo sigue pendiente de compilación.
-
-## pruebas sin hardware
-
-con python 3.11 o superior y un compilador c++17, desde un entorno virtual activo, ejecuta
+para probar el análisis y el formato de datos sin pantalla ni sensores, usa python 3.11 o superior, un entorno virtual y un compilador c++17.
 
 ```sh
 python -m pip install -r tools/requirements.txt
