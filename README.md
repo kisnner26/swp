@@ -13,21 +13,45 @@ swp combina gafas de obturación activa, una app propia y un estuche modular. el
 - **controles y app.** giras la rueda para elegir un perfil y pulsas para confirmar. la app reúne emparejamiento, batería, permisos y calibración.
 - **estuche modular.** la pantalla y los accesorios intercambiables permiten ampliar el sistema con control infrarrojo de equipos propios, lectura de etiquetas nfc de inventario y sensores de banco.
 
-[arquitectura](docs/architecture.md) · [plan de validación](PLAN.md) · [ensayo de dictado](docs/planos/dictado.md)
+## arquitectura del sistema
 
-## taller · cristal 06
+[**explorar la arquitectura completa**](docs/architecture.md) · [diagrama de interfaces](docs/planos/r06/08-sistema.svg) · [plan de validación](PLAN.md)
 
-abre [el visor](docs/planos/index.html) en local y selecciona **taller** para recorrer los planos, ampliar detalles y guardar cada svg. esta captura muestra el espacio disponible para electrónica en la patilla.
+| recorrido | qué se decide |
+|---|---|
+| [del panel a los sensores](docs/architecture.md#banco-de-medición) | cómo comparar tres posiciones sin perder la fase del marcador |
+| [del usb a la app de mac](docs/architecture.md#contrato-de-datos) | qué contiene cada bloque, cómo se detecta una captura dañada y cómo leer el informe |
+| [del mac a los obturadores](docs/architecture.md#sincronía-de-las-gafas) | cómo comparar sincronización por bluetooth y referencia óptica |
+| [de la patilla al agente](docs/architecture.md#voz-y-permisos) | cuándo se graba, dónde se transcribe y quién confirma el envío |
+| [de la montura al estuche](docs/architecture.md#integración-mecánica) | qué cabe en la patilla y qué debe validarse con una maqueta |
 
-![captura del taller con la sección transversal de la patilla y sus cotas](docs/planos/visor.png)
+## planos de construcción · cristal 06
 
-[11 láminas en pdf](docs/planos/r06/cristal-06.pdf) · [15 svg, curvas e inventario](docs/planos/r06/cristal-06.zip) · [plantilla a4 a escala real](docs/planos/r06/plantilla-a4.pdf) · [guía para cad](docs/planos/r06/README.md)
+**medidas nominales para maqueta.** abre cada lámina para ver las cotas completas. los perfiles de intercambio están en el paquete svg.
 
-las medidas son propuestas para una maqueta pasiva. quedan por resolver el [plegado de las patillas](docs/planos/r06/05-planta.svg) y el [espacio para el módulo de control](docs/planos/taller/07.svg).
+[![frontal de 144 × 41 mm con cotas y ejes de bisagra](docs/planos/r06/02-frontal.svg)](docs/planos/r06/02-frontal.svg)
 
-## qué se puede probar hoy
+| plegado y choque de patillas | asiento del obturador |
+|---|---|
+| [![planta con los dos cierres propuestos](docs/planos/r06/05-planta.svg)](docs/planos/r06/05-planta.svg) | [![corte con juntas y retén](docs/planos/r06/06-optica.svg)](docs/planos/r06/06-optica.svg) |
+| **bisagra y juego del eje** | **apoyo del micrófono** |
+| [![sección de la probeta de articulación](docs/planos/r06/07-bisagra.svg)](docs/planos/r06/07-bisagra.svg) | [![comparación de apoyos de 10, 12 y 14 mm](docs/planos/r06/09-contacto.svg)](docs/planos/r06/09-contacto.svg) |
 
-[pattern](mac/Pattern) genera el estímulo de prueba en macos. lee las [precauciones por destellos](docs/safety.md) antes de abrirlo. el [analizador](tools/README.md) evalúa tres capturas del [banco óptico](hardware/rig/wiring.md). el repositorio incluye el serializador del rig. el firmware completo sigue pendiente de compilación.
+[11 láminas en pdf](docs/planos/r06/cristal-06.pdf) · [15 svg, curvas e inventario](docs/planos/r06/cristal-06.zip) · [plantilla a4 al 100 %](docs/planos/r06/plantilla-a4.pdf) · [guía cad](docs/planos/r06/README.md)
+
+abre [el visor](docs/planos/index.html) en local y selecciona **taller**. la sección a–a muestra el espacio disponible para electrónica.
+
+[![captura real del visor con el corte de la patilla](docs/planos/visor.png)](docs/planos/r06/04-patilla.svg)
+
+## probar la app de mac
+
+abre [swp en xcode](mac/SWP/SWP.xcodeproj) con swift 6 y ejecuta el esquema `SWP` en macos 14 o posterior. **ver ejemplo** carga un informe sintético sin destellos. **abrir informe** permite elegir el `summary.json` que produce el analizador. **planos** abre el dossier de construcción incluido.
+
+esta primera versión funciona en local. permite comparar el contraste de las tres posiciones en una misma apertura. no controla gafas ni captura ventanas o audio.
+
+## banco de pruebas
+
+[pattern](mac/Pattern) genera el estímulo de prueba en macos. lee las [precauciones por destellos](docs/safety.md) antes de abrirlo. el [analizador](tools/README.md) evalúa tres capturas del [banco óptico](hardware/rig/wiring.md). el [firmware del esp32-s3](firmware/rig) se compila con platformio. faltan las mediciones físicas.
 
 para probar el análisis y el formato de datos sin pantalla ni sensores, usa python 3.11 o superior, un entorno virtual y un compilador c++17.
 
@@ -35,4 +59,6 @@ para probar el análisis y el formato de datos sin pantalla ni sensores, usa pyt
 python -m pip install -r tools/requirements.txt
 python tools/analyze_rig.py --selftest
 python tools/test_packet.py
+# en mac con xcode
+python mac/SWP/Tests/check.py
 ```
