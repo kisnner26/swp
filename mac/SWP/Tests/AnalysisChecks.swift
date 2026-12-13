@@ -24,9 +24,8 @@ enum AnalysisChecks {
         try files.copyItem(at: root.appending(path: "bottom.bin"), to: bottom)
         let failed = try await NativeAnalysis.run(folder: folder, dark: 200)
         precondition(!failed.report.passed && failed.report.selected?.positionsMeetingThreshold == 2)
-        let encoder = JSONEncoder()
-        encoder.keyEncodingStrategy = .convertToSnakeCase
-        let stored = try OpticalReport.parse(encoder.encode(failed.report))
+        let stored = try OpticalReport.parse(failed.report.jsonData())
+        precondition(stored.phaseProfiles == failed.report.phaseProfiles)
         precondition(stored.selected?.widthMs == failed.report.selected?.widthMs)
         for name in ["top", "corrupt", "slow", "weak"] {
             try files.removeItem(at: bottom)

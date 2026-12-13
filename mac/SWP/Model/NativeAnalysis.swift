@@ -86,6 +86,7 @@ struct NativeAnalysis: Sendable {
         }
         let common = widest.map(describe)
         report = OpticalReport(
+            phaseProfiles: Dictionary(uniqueKeysWithValues: profiles.map { ($0.key.rawValue, $0.value.levels) }),
             darkAdc: dark, synthetic: nil,
             captures: Dictionary(uniqueKeysWithValues: profiles.map { ($0.key.rawValue, $0.value.metrics) }),
             threshold: threshold, minWidthMs: minimum, fraction: 0.7, requiredPositions: 3,

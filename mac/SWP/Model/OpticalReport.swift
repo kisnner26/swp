@@ -32,6 +32,7 @@ struct OpticalReport: Codable, Sendable {
         }
     }
 
+    let phaseProfiles: [String: [Double]]?
     let darkAdc: Double?
     let synthetic: Bool?
     let captures: [String: Capture]
@@ -67,8 +68,22 @@ struct OpticalReport: Codable, Sendable {
         return report
     }
 
+    func jsonData() throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.keyEncodingStrategy = .convertToSnakeCase
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return try encoder.encode(self)
+    }
+
     func validate() throws {
         let names = Set(Position.allCases.map(\.rawValue))
+        if let phaseProfiles {
+            guard Set(phaseProfiles.keys) == names,
+                  phaseProfiles.values.allSatisfy({ profile in
+                      profile.count == PhaseProfile.bins && profile.allSatisfy { abs($0) <= 4095 }
+                  })
+            else { throw ReportError.inconsistent }
+        }
         let half = 1000.0 / 120
         guard darkAdc.map({ (0...4095).contains($0) }) ?? true, Set(captures.keys) == names,
               captures.values.allSatisfy({
