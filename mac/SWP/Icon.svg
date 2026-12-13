@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="body" x2=".45" y2="1"><stop stop-color="#56616d"/><stop offset=".43" stop-color="#20252c"/><stop offset="1" stop-color="#080a0e"/></linearGradient>
+<linearGradient id="rim" x2=".15" y2="1"><stop stop-color="white"/><stop offset=".47" stop-color="#bac6cf"/><stop offset=".6" stop-color="#84909e"/><stop offset="1" stop-color="#f6faff"/></linearGradient>
+<linearGradient id="glass" x2=".95" y2=".4"><stop stop-color="#354553"/><stop offset=".37" stop-color="#8297a7"/><stop offset=".39" stop-color="#526471"/><stop offset=".7" stop-color="#152230"/><stop offset="1" stop-color="#080b10"/></linearGradient>
+<path id="lens" d="M188 421Q190 388 235 384Q337 373 415 394Q473 408 464 465L445 568Q431 643 366 648L302 648Q220 646 205 568Z"/>
+</defs>
+<rect x="96" y="96" width="832" height="832" rx="188" fill="url(#body)" stroke="url(#rim)" stroke-width="7"/>
+<path d="M441 475Q512 424 583 475M150 422H211M813 422H874" fill="none" stroke="url(#rim)" stroke-width="54" stroke-linecap="round"/>
+<g fill="url(#glass)" stroke="url(#rim)" stroke-width="46"><use xlink:href="#lens"/><use xlink:href="#lens" transform="translate(1024) scale(-1 1)"/></g>
+<rect x="700" y="444" width="85" height="35" rx="17" fill="#fff364"/>
+</svg>

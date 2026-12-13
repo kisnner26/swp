@@ -9,14 +9,20 @@ targets:
     sources:
       - Model
       - Example.json
+      - SWP.icns
       - Sources
       - path: ../../docs/planos/multiherramienta.png
         buildPhase: resources
       - path: ../../docs/planos/r06/cristal-06.pdf
         buildPhase: resources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleIconFile: SWP.icns
+        NSPrincipalClass: NSApplication
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: org.swp.companion
-      GENERATE_INFOPLIST_FILE: YES
       SWIFT_VERSION: "6.0"
       ENABLE_HARDENED_RUNTIME: YES
     scheme: {}

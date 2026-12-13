@@ -17,6 +17,7 @@
 		2743AF8C75C3B7C0F36897C5 /* ContrastMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63AFA2149631D67EBAAF9522 /* ContrastMap.swift */; };
 		282C2C1541E26767DD07825F /* CompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD5437D894E1B2FBCE55A9D /* CompanionApp.swift */; };
 		29EB3EFFFE5D6EA6746B680C /* RigCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5422541D6DFDD909A356C493 /* RigCapture.swift */; };
+		2FD9A8A7DE775A403AA609DB /* SWP.icns in Resources */ = {isa = PBXBuildFile; fileRef = D285356F2266D4EC94E2C9C7 /* SWP.icns */; };
 		3DD9273266990FA5F1BC9DE4 /* RigUSB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99319A71FF540A9745C828FE /* RigUSB.swift */; };
 		54C75B4CFCBF8843A3FE67FF /* USBCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BB02B54822BF15E08C7D1B8 /* USBCaptureView.swift */; };
 		595D10C1100ED17334DC68BA /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0879F692809C1B9CE0CCB0A /* Dashboard.swift */; };
@@ -50,6 +51,7 @@
 		B03FB133C4152F9E67805775 /* OpticalReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpticalReport.swift; sourceTree = "<group>"; };
 		B9F33E4F5E7D323C50EC1B7D /* ContrastExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastExplorer.swift; sourceTree = "<group>"; };
 		BDD5437D894E1B2FBCE55A9D /* CompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionApp.swift; sourceTree = "<group>"; };
+		D285356F2266D4EC94E2C9C7 /* SWP.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = SWP.icns; sourceTree = "<group>"; };
 		F132407D31B6D90D13E47FAE /* ReportComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportComparison.swift; sourceTree = "<group>"; };
 		F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualRig.swift; sourceTree = "<group>"; };
 		FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseProfile.swift; sourceTree = "<group>"; };
@@ -101,6 +103,7 @@
 			isa = PBXGroup;
 			children = (
 				22C40699F56E81B0019B770D /* Example.json */,
+				D285356F2266D4EC94E2C9C7 /* SWP.icns */,
 				3CFCD9A5089075DB55D9E59B /* Model */,
 				A4DE1DC5DCC7DA360B3C45F0 /* planos */,
 				AD82D9A7CF54203AEF2C3943 /* r06 */,
@@ -183,6 +186,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				65D37DE4F8AE1AE7E48BC4E4 /* Example.json in Resources */,
+				2FD9A8A7DE775A403AA609DB /* SWP.icns in Resources */,
 				1F1459D69E355D04ABE2D1CE /* cristal-06.pdf in Resources */,
 				C80094AA7089FB4AF86A3184 /* multiherramienta.png in Resources */,
 			);
@@ -281,7 +285,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
@@ -361,7 +365,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
-				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
