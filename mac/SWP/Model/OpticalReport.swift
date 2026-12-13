@@ -1,6 +1,6 @@
 import Foundation
 
-struct OpticalReport: Decodable, Sendable {
+struct OpticalReport: Codable, Sendable {
     enum Position: String, CaseIterable, Sendable {
         case top, center, bottom
 
@@ -13,7 +13,7 @@ struct OpticalReport: Decodable, Sendable {
         }
     }
 
-    struct Capture: Decodable, Sendable {
+    struct Capture: Codable, Sendable {
         let durationS: Double
         let markerRefreshHz: Double
         let markerIntervalErrorP99Us: Double
@@ -21,7 +21,7 @@ struct OpticalReport: Decodable, Sendable {
         let signalRailFraction: Double
     }
 
-    struct Aperture: Decodable, Sendable {
+    struct Aperture: Codable, Sendable {
         let startMs: Double
         let widthMs: Double
         let contrast: [String: Double?]
@@ -32,6 +32,7 @@ struct OpticalReport: Decodable, Sendable {
         }
     }
 
+    let darkAdc: Double?
     let synthetic: Bool?
     let captures: [String: Capture]
     let threshold: Double
@@ -66,10 +67,10 @@ struct OpticalReport: Decodable, Sendable {
         return report
     }
 
-    private func validate() throws {
+    func validate() throws {
         let names = Set(Position.allCases.map(\.rawValue))
         let half = 1000.0 / 120
-        guard Set(captures.keys) == names,
+        guard darkAdc.map({ (0...4095).contains($0) }) ?? true, Set(captures.keys) == names,
               captures.values.allSatisfy({
                   $0.durationS > 0 && $0.markerRefreshHz > 0 && $0.pairsPerS > 0
                   && $0.markerIntervalErrorP99Us >= 0 && (0...1).contains($0.signalRailFraction)

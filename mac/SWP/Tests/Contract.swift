@@ -5,6 +5,7 @@ enum Contract {
     static func main() async throws {
         let directory = URL(fileURLWithPath: CommandLine.arguments[1])
         try RigChecks.run(directory)
+        try await AnalysisChecks.run(directory)
         func load(_ name: String) async throws -> OpticalReport {
             try await OpticalReport.load(directory.appending(path: name + "/summary.json"))
         }

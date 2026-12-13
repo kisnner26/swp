@@ -4,17 +4,40 @@ import struct
 from pathlib import Path
 import subprocess
 import sys
+import shutil
 import tempfile
 
 app = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(app.parents[1] / 'tools'))
-from analyze_rig import POSITIONS, analyze, synthetic_capture, crc8
+from analyze_rig import POSITIONS, analyze, synthetic_capture, crc8, measure, read_capture
+
+
+def dark_capture():
+    block = bytearray(419)
+    struct.pack_into('<4s', block, 0, b'SWP0')
+    struct.pack_into('<H', block, 16, 100)
+    for i in range(100):
+        struct.pack_into('<HH', block, 18 + i * 4, 300, 200)
+    data = bytearray()
+    for n in range(100):
+        struct.pack_into('<IQ', block, 4, n, n * 10000)
+        block[-1] = crc8(block[:-1])
+        data.extend(block)
+    return bytes(data)
 
 
 def check(root):
     files = [root / (name + '.bin') for name in POSITIONS]
     for i, file in enumerate(files):
         file.write_bytes(synthetic_capture(500 + i * 1000))
+    folder = root / 'session'
+    folder.mkdir()
+    for pos, path in zip(POSITIONS, files):
+        shutil.copy(path, folder)
+        measure(read_capture(path), 200)[0].tofile(root / (pos + '.f64'))
+    (folder / 'dark.bin').write_bytes(dark_capture())
+    (root / 'slow.bin').write_bytes(synthetic_capture(500, period_us=20000))
+    (root / 'weak.bin').write_bytes(dark_capture())
     good = files[0].read_bytes()
     (root / "short.bin").write_bytes(good[:-1])
     (root / "dropped.bin").write_bytes(good[:419] + good[838:])
@@ -39,7 +62,7 @@ def check(root):
     }.items():
         (root / name).mkdir()
         (root / name / 'summary.json').write_text(data)
-    subprocess.run(['swiftc', '-swift-version', '6', '-module-cache-path', str(root / 'cache'),
+    subprocess.run(['swiftc', '-O', '-swift-version', '6', '-module-cache-path', str(root / 'cache'),
                     *sorted((app / 'Model').glob('*.swift')), *sorted((app / 'Tests').glob('*.swift')),
                     '-o', root / 'contract'], check=True)
     subprocess.run([root / 'contract', root, app / 'Example.json'], check=True)
