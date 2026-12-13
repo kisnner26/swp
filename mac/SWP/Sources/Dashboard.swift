@@ -23,7 +23,7 @@ struct Dashboard: View {
                 Spacer()
                 Button("usb", systemImage: "cable.connector") { usb = true }
                     .keyboardShortcut("u").disabled(reading)
-                    .help("capturar desde el banco óptico")
+                    .help("capturar o simular un ensayo usb")
                 Button("nuevo ensayo", systemImage: "waveform.path.ecg", action: beginSession)
                     .keyboardShortcut("n").disabled(reading)
                 Button("planos", systemImage: "square.3.layers.3d", action: openPlans)
@@ -63,7 +63,7 @@ struct Dashboard: View {
             .preferredColorScheme(.dark)
         }
         .fileExporter(isPresented: $exporting, document: report.map(ReportFile.init),
-                      contentType: .json, defaultFilename: report?.synthetic == true ? "ejemplo" : "summary") { result in
+                      contentType: .json, defaultFilename: report?.synthetic == true ? "simulacion" : "summary") { result in
             if case .failure = result { issue = "no se pudo guardar el archivo." }
         }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json], onCompletion: receive)

@@ -13,7 +13,7 @@ struct ReportView: View {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 10) {
                     if report.synthetic == true {
-                        Text("ejemplo sintético  /  sin mediciones físicas")
+                        Text("datos sintéticos  /  sin mediciones físicas")
                             .font(.headline).foregroundStyle(.tint)
                     }
                     Text(report.standardCriteria ? "gate 0   /   criterio estándar" : "exploración   /   criterio personalizado")
