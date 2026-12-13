@@ -50,6 +50,8 @@ dos opt101 → adc1 dma → usb → [análisis](../tools/README.md). referencia 
 
 la app espera hasta 3 s sin recibir datos y limita la lectura total a 65 s. intenta enviar `X` al finalizar, cancelar o fallar la lectura. el firmware no confirma la parada. la [prueba serie](../mac/SWP/Tests/usb_checks.py) usa un pseudoterminal con datos sintéticos y compara el archivo byte a byte. no mide el rendimiento del enlace físico.
 
+el [banco virtual](../mac/SWP/Model/VirtualRig.swift) crea un pseudoterminal por toma. espera `S`, genera los bloques y comprueba la recepción de `X` al completar la transferencia. a 10× cambia el ritmo de entrega y se mantienen los tiempos del adc. la carpeta temporal pertenece a la sesión virtual. el [ensayo de integración](../mac/SWP/Tests/VirtualRigChecks.swift) verifica el lector, los escenarios, el análisis y la marca sintética del json.
+
 cada bloque usa little endian. bytes 0–3 para `SWP0`, 4–7 para la secuencia, 8–15 para el tiempo de fin de dma en µs, 16–17 para el número de pares y 18–417 para dos enteros de 16 bits por par. el byte 418 contiene el crc8 de los 418 anteriores. [prueba cruzada en c++ y python](../tools/test_packet.py).
 
 al guardar un análisis nativo, el json incluye `phase_profiles` con 400 valores por posición. al abrirlo, la app reconstruye cada mapa de 400 inicios por 200 anchos. un informe sin perfiles conserva la lectura del resumen. el cursor de exploración es temporal y no cambia el dictamen guardado.

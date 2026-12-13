@@ -2,6 +2,25 @@
 
 abre [el proyecto](SWP.xcodeproj) y ejecuta el esquema `SWP` con swift 6 en macos 14 o posterior. para probar la interfaz sin sensores, pulsa **ver ejemplo**. el ejemplo es sintético.
 
+## simulación usb
+
+1. abre **usb** (⌘u) y selecciona **simulación**. no necesitas un esp32-s3, python ni abrir el patrón.
+2. deja **contraste suficiente** y **rápido · 10×**. pulsa **simular las cuatro tomas**. cada una transfiere 6 000 bloques. el conjunto tarda unos 24 s en modo rápido o 4 min en tiempo real.
+3. pulsa **analizar ensayo** para comprobar el resultado y explorar los mapas. **guardar** exporta un json con `synthetic: true`. puedes recuperarlo con **abrir informe**. cerrar el panel o reiniciar elimina los binarios temporales de la simulación.
+4. para probar una interrupción, pulsa **cancelar** durante una toma y luego **simular tomas pendientes**. las tomas completas se conservan mientras el panel siga abierto.
+
+también puedes simular una posición a la vez. cambiar el escenario afecta solo a las tomas pendientes. usa **reiniciar** para repetir desde cero.
+
+| escenario | resultado esperado |
+|---|---|
+| contraste suficiente | las tres posiciones cumplen al analizar las cuatro tomas |
+| contraste bajo | el informe falla el criterio óptico aunque la transferencia sea correcta |
+| bloque corrupto | se rechaza el bloque por integridad |
+| desconexión | la lectura se interrumpe sin guardar la toma parcial |
+| sin respuesta | se agota la espera tras 3 s sin datos |
+
+tras un error, selecciona **contraste suficiente** y repite la toma. el [simulador](Model/VirtualRig.swift) usa un pseudoterminal de macos y el mismo lector que la captura usb. los datos son sintéticos y no validan la electrónica ni la privacidad óptica.
+
 ## captura usb
 
 1. revisa el [montaje](../../hardware/rig/wiring.md) y las [precauciones por destellos](../../docs/safety.md). la app no inicia el patrón. usa el esp32-s3 con el [firmware del banco](../../firmware/rig) y el conector usb nativo.
