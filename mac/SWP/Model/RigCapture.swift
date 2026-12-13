@@ -19,12 +19,16 @@ struct RigCapture: Sendable {
     static let blockSize = 419
 
     static func validCRC(_ raw: UnsafeRawBufferPointer, offset: Int) -> Bool {
+        checksum(raw, offset: offset) == raw[offset + blockSize - 1]
+    }
+
+    static func checksum(_ raw: UnsafeRawBufferPointer, offset: Int) -> UInt8 {
         var crc: UInt8 = 0
         let end = offset + blockSize - 1
         for index in offset..<end {
             crc = crcTable[Int(crc ^ raw[index])]
         }
-        return crc == raw[end]
+        return crc
     }
 
     let reference: [UInt16]

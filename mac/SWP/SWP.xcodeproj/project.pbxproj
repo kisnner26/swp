@@ -23,6 +23,7 @@
 		7A2F7E9BC3651D32C10B6064 /* PositionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81C6934C0DF689136ECFD63F /* PositionView.swift */; };
 		B335DB0D3CEAB8B2FC98986B /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D3A785F5A422E8CDEC9DDE /* ReportView.swift */; };
 		C80094AA7089FB4AF86A3184 /* multiherramienta.png in Resources */ = {isa = PBXBuildFile; fileRef = AF728167F958AFD134A94052 /* multiherramienta.png */; };
+		F52FD88D9AA96BA1B5ADA4AE /* VirtualRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */; };
 		F9D2CE8102DCAAD2F555D213 /* PhaseProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */; };
 /* End PBXBuildFile section */
 
@@ -44,6 +45,7 @@
 		B03FB133C4152F9E67805775 /* OpticalReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpticalReport.swift; sourceTree = "<group>"; };
 		B9F33E4F5E7D323C50EC1B7D /* ContrastExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastExplorer.swift; sourceTree = "<group>"; };
 		BDD5437D894E1B2FBCE55A9D /* CompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionApp.swift; sourceTree = "<group>"; };
+		F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualRig.swift; sourceTree = "<group>"; };
 		FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseProfile.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -57,6 +59,7 @@
 				FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */,
 				5422541D6DFDD909A356C493 /* RigCapture.swift */,
 				99319A71FF540A9745C828FE /* RigUSB.swift */,
+				F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */,
 			);
 			path = Model;
 			sourceTree = "<group>";
@@ -197,6 +200,7 @@
 				3DD9273266990FA5F1BC9DE4 /* RigUSB.swift in Sources */,
 				702DA10434B53F03F3967517 /* SessionSetup.swift in Sources */,
 				54C75B4CFCBF8843A3FE67FF /* USBCaptureView.swift in Sources */,
+				F52FD88D9AA96BA1B5ADA4AE /* VirtualRig.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

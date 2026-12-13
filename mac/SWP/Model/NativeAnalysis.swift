@@ -6,7 +6,7 @@ struct NativeAnalysis: Sendable {
     let report: OpticalReport
     let maps: [Position: ContrastMap]
 
-    static func run(folder: URL, dark: Double?) async throws -> Self {
+    static func run(folder: URL, dark: Double?, synthetic: Bool = false) async throws -> Self {
         var fingerprints = Set<SHA256.Digest>()
         func read(_ name: String) throws -> RigCapture {
             let file = folder.appending(path: name + ".bin")
@@ -42,10 +42,10 @@ struct NativeAnalysis: Sendable {
                 throw RigCapture.Invalid("\(position.label) · \(error.reason)")
             }
         }
-        return try Self(profiles: profiles, dark: baseline)
+        return try Self(profiles: profiles, dark: baseline, synthetic: synthetic)
     }
 
-    private init(profiles: [Position: PhaseProfile], dark: Double) throws {
+    private init(profiles: [Position: PhaseProfile], dark: Double, synthetic: Bool) throws {
         let threshold = 0.6
         let minimum = 2.5
         let maps = profiles.mapValues { ContrastMap(levels: $0.levels) }
@@ -87,7 +87,7 @@ struct NativeAnalysis: Sendable {
         let common = widest.map(describe)
         report = OpticalReport(
             phaseProfiles: Dictionary(uniqueKeysWithValues: profiles.map { ($0.key.rawValue, $0.value.levels) }),
-            darkAdc: dark, synthetic: nil,
+            darkAdc: dark, synthetic: synthetic ? true : nil,
             captures: Dictionary(uniqueKeysWithValues: profiles.map { ($0.key.rawValue, $0.value.metrics) }),
             threshold: threshold, minWidthMs: minimum, fraction: 0.7, requiredPositions: 3,
             passed: (common?.widthMs ?? 0) >= minimum, bestCommonWindow: common,

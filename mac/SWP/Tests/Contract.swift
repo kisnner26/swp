@@ -9,6 +9,7 @@ enum Contract {
             return
         }
         let directory = URL(fileURLWithPath: CommandLine.arguments[1])
+        try await VirtualRigChecks.run()
         try RigChecks.run(directory)
         try await AnalysisChecks.run(directory)
         func load(_ name: String) async throws -> OpticalReport {
