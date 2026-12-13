@@ -16,6 +16,7 @@
 		282C2C1541E26767DD07825F /* CompanionApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDD5437D894E1B2FBCE55A9D /* CompanionApp.swift */; };
 		29EB3EFFFE5D6EA6746B680C /* RigCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5422541D6DFDD909A356C493 /* RigCapture.swift */; };
 		3DD9273266990FA5F1BC9DE4 /* RigUSB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99319A71FF540A9745C828FE /* RigUSB.swift */; };
+		54C75B4CFCBF8843A3FE67FF /* USBCaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BB02B54822BF15E08C7D1B8 /* USBCaptureView.swift */; };
 		595D10C1100ED17334DC68BA /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0879F692809C1B9CE0CCB0A /* Dashboard.swift */; };
 		65D37DE4F8AE1AE7E48BC4E4 /* Example.json in Resources */ = {isa = PBXBuildFile; fileRef = 22C40699F56E81B0019B770D /* Example.json */; };
 		702DA10434B53F03F3967517 /* SessionSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AAB48386521C25825179B3 /* SessionSetup.swift */; };
@@ -28,6 +29,7 @@
 /* Begin PBXFileReference section */
 		02D3A785F5A422E8CDEC9DDE /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
 		22C40699F56E81B0019B770D /* Example.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Example.json; sourceTree = "<group>"; };
+		3BB02B54822BF15E08C7D1B8 /* USBCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBCaptureView.swift; sourceTree = "<group>"; };
 		5422541D6DFDD909A356C493 /* RigCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RigCapture.swift; sourceTree = "<group>"; };
 		61E0807F6D418C4DBAA37731 /* NativeAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAnalysis.swift; sourceTree = "<group>"; };
 		6306567B1D12938702A0799E /* cristal-06.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "cristal-06.pdf"; sourceTree = "<group>"; };
@@ -107,6 +109,7 @@
 				939E18F5322ED66648ABEDB6 /* ReportFile.swift */,
 				02D3A785F5A422E8CDEC9DDE /* ReportView.swift */,
 				86AAB48386521C25825179B3 /* SessionSetup.swift */,
+				3BB02B54822BF15E08C7D1B8 /* USBCaptureView.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -193,6 +196,7 @@
 				29EB3EFFFE5D6EA6746B680C /* RigCapture.swift in Sources */,
 				3DD9273266990FA5F1BC9DE4 /* RigUSB.swift in Sources */,
 				702DA10434B53F03F3967517 /* SessionSetup.swift in Sources */,
+				54C75B4CFCBF8843A3FE67FF /* USBCaptureView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

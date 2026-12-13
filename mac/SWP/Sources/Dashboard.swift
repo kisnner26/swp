@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 struct Dashboard: View {
     @State private var report: OpticalReport?
     @State private var maps = [OpticalReport.Position: ContrastMap]()
+    @State private var usb = false
     @State private var session = false
     @State private var exporting = false
     @State private var importing = false
@@ -20,6 +21,9 @@ struct Dashboard: View {
                 Divider().frame(height: 18).padding(.horizontal, 8)
                 Text("laboratorio óptico").foregroundStyle(.secondary)
                 Spacer()
+                Button("usb", systemImage: "cable.connector") { usb = true }
+                    .keyboardShortcut("u").disabled(reading)
+                    .help("capturar desde el banco óptico")
                 Button("nuevo ensayo", systemImage: "waveform.path.ecg", action: beginSession)
                     .keyboardShortcut("n").disabled(reading)
                 Button("planos", systemImage: "square.3.layers.3d", action: openPlans)
@@ -46,6 +50,12 @@ struct Dashboard: View {
         .background(Color(white: 0.075))
         .tint(lemon)
         .overlay { if reading { ProgressView("leyendo informe…").padding().background(.regularMaterial, in: Capsule()) } }
+        .sheet(isPresented: $usb) {
+            USBCaptureView { result in
+                present(result.report, maps: result.maps)
+            }
+            .preferredColorScheme(.dark)
+        }
         .sheet(isPresented: $session) {
             SessionSetup { result in
                 present(result.report, maps: result.maps)
