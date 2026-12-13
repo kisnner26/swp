@@ -45,6 +45,14 @@ abre [el visor](docs/planos/index.html) en local y selecciona **taller**. la sec
 
 ## probar la app de mac
 
+capturas reales de swp en macos durante un ensayo con datos sintéticos. el mapa muestra el contraste de la posición central al variar el inicio y el ancho de la apertura.
+
+[![mapa interactivo de contraste con los valores de las tres posiciones](docs/capturas/mapa.png)](docs/capturas/mapa.png)
+
+| simulación usb · tercera toma en curso | informe · contraste por posición |
+|---|---|
+| [![transferencia de bloques del banco virtual](docs/capturas/simulacion.png)](docs/capturas/simulacion.png) | [![resultado del ensayo con tres posiciones sobre el umbral](docs/capturas/informe.png)](docs/capturas/informe.png) |
+
 abre [swp en xcode](mac/SWP/SWP.xcodeproj) con swift 6 y ejecuta el esquema `SWP` en macos 14 o posterior. **ver ejemplo** abre tres mapas sintéticos sin destellos. cambia el inicio y el ancho de la apertura para comparar las tres posiciones. **planos** abre el dossier de construcción incluido.
 
 **sin esp32-s3** abre **usb → simulación → simular las cuatro tomas**. al terminar, pulsa **analizar ensayo**. el [banco virtual](mac/SWP/README.md#simulación-usb) reproduce 60 s por toma en unos 6 s a velocidad 10×. permite probar fallos de conexión sin hardware ni destellos.
