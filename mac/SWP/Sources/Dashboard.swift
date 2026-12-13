@@ -1,0 +1,116 @@
+import SwiftUI
+import UniformTypeIdentifiers
+
+struct Dashboard: View {
+    @State private var report: OpticalReport?
+    @State private var importing = false
+    @State private var reading = false
+    @State private var issue: String?
+    @ScaledMetric private var titleSize = 42
+    private let lemon = Color(red: 1, green: 0.95, blue: 0.39)
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("swp").font(.title.bold()).tracking(-1)
+                Divider().frame(height: 18).padding(.horizontal, 8)
+                Text("laboratorio óptico").foregroundStyle(.secondary)
+                Spacer()
+                Button("planos", systemImage: "square.3.layers.3d", action: openPlans)
+                Button("abrir informe", systemImage: "folder", action: chooseReport)
+                    .keyboardShortcut("o")
+                    .disabled(reading)
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.large)
+            .padding(.horizontal, 28)
+            .padding(.vertical, 16)
+
+            ScrollView {
+                if let report {
+                    ReportView(report: report, close: clear)
+                } else {
+                    cover
+                }
+            }
+            .padding(.horizontal, 28)
+            .padding(.bottom, 20)
+        }
+        .background(Color(white: 0.075))
+        .tint(lemon)
+        .overlay { if reading { ProgressView("leyendo informe…").padding().background(.regularMaterial, in: Capsule()) } }
+        .fileImporter(isPresented: $importing, allowedContentTypes: [.json], onCompletion: receive)
+        .alert("no se pudo abrir", isPresented: Binding(
+            get: { issue != nil }, set: { if !$0 { issue = nil } }
+        )) {
+            Button("cerrar", role: .cancel) {}
+        } message: {
+            Text(issue ?? "")
+        }
+    }
+
+    private var cover: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Image("multiherramienta")
+                .resizable()
+                .scaledToFit()
+                .accessibilityLabel("diseño conceptual de las gafas y el estuche modular")
+                .overlay(alignment: .bottomLeading) {
+                    Text("cristal 06   /   concepto")
+                        .font(.system(.caption, design: .monospaced))
+                        .padding(.vertical, 8).padding(.horizontal, 14)
+                        .background(.thinMaterial, in: Capsule())
+                        .padding(18)
+                }
+                .frame(maxWidth: .infinity, maxHeight: 365)
+                .background(.black.opacity(0.3))
+                .clipShape(.rect(cornerRadius: 24))
+            HStack {
+                VStack(alignment: .leading, spacing: 9) {
+                    Text("gate 0   /   sin informe").font(.system(.callout, design: .monospaced)).foregroundStyle(lemon)
+                    Text("contraste óptico").font(.system(size: titleSize, weight: .light, design: .rounded))
+                    Text("abre el summary.json del analizador para comparar las tres posiciones.")
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button("importar json", systemImage: "arrow.up.doc", action: chooseReport)
+                    .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
+                    .foregroundStyle(.black).controlSize(.extraLarge)
+                    .disabled(reading)
+            }
+            Divider()
+            Text("criterio de referencia     /     contraste ≥ 0,60     ·     apertura ≥ 2,5 ms     ·     3 de 3 posiciones")
+                .font(.callout).foregroundStyle(.secondary)
+        }
+    }
+
+    private func clear() { report = nil }
+    private func chooseReport() { importing = true }
+    private func openPlans() {
+        guard let url = Bundle.main.url(forResource: "cristal-06", withExtension: "pdf"),
+              NSWorkspace.shared.open(url) else {
+            issue = "no se pudo abrir el dossier de construcción."
+            return
+        }
+    }
+
+    private func receive(_ result: Result<URL, Error>) {
+        guard case .success(let url) = result else {
+            issue = "no se pudo seleccionar el archivo."
+            return
+        }
+        reading = true
+        Task {
+            let access = url.startAccessingSecurityScopedResource()
+            defer {
+                if access { url.stopAccessingSecurityScopedResource() }
+                reading = false
+            }
+            do {
+                report = try await OpticalReport.load(url)
+            } catch {
+                issue = "selecciona un summary.json válido del analizador con las tres posiciones. tamaño máximo de 1 mib."
+            }
+        }
+    }
+}
