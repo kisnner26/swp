@@ -47,3 +47,23 @@ struct ReportComparison: Sendable {
         return value - old
     }
 }
+
+extension ReportComparison {
+    var csv: String {
+        func number(_ value: Double?) -> String { value.map { String($0) } ?? "" }
+        func origin(_ report: OpticalReport) -> String {
+            report.synthetic == true ? "sintetico" : "sin_verificar"
+        }
+        var rows = ["posicion,inicio_ms,ancho_ms,referencia,actual,actual_menos_referencia,origen_referencia,origen_actual,misma_apertura,mismos_criterios"]
+        for position in Position.allCases {
+            let fields = [
+                position.label, number(current.selected?.startMs), number(current.selected?.widthMs),
+                number(referenceValue(position)), number(current.selected?.value(at: position)),
+                number(difference(position)), origin(reference), origin(current),
+                String(aligned), String(sameCriteria)
+            ]
+            rows.append(fields.joined(separator: ","))
+        }
+        return rows.joined(separator: "\r\n") + "\r\n"
+    }
+}

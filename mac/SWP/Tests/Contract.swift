@@ -31,6 +31,10 @@ enum Contract {
         precondition(aligned.aligned && aligned.difference(.center) != nil)
         let unavailable = ReportComparison(example, reference: good)
         precondition(!unavailable.aligned && unavailable.difference(.center) == nil)
+        let rows = identical.csv.split(whereSeparator: { $0.isNewline })
+        precondition(rows.count == 4 && rows[1].contains(",0.0,sin_verificar,sin_verificar,true,true"))
+        let fields = unavailable.csv.split(whereSeparator: { $0.isNewline })[1].split(separator: ",", omittingEmptySubsequences: false)
+        precondition(fields.count == 10 && fields[3].isEmpty && fields[5].isEmpty && fields[7] == "sintetico")
         for name in ["missing", "invalid", "contradiction", "oversize"] {
             do {
                 _ = try await load(name)
