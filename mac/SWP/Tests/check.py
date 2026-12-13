@@ -26,7 +26,24 @@ def dark_capture():
     return bytes(data)
 
 
+def full_length(root):
+    folder = root / 'session60'
+    folder.mkdir()
+    for pos, delay, contrast in zip(POSITIONS, (500, 1500, 2500), (0.76, 0.68, 0.51)):
+        second = synthetic_capture(delay, contrast=contrast)
+        path = folder / (pos + '.bin')
+        with path.open('wb') as output:
+            for n in range(6000):
+                offset = n % 100 * 419
+                packet = bytearray(second[offset:offset + 419])
+                struct.pack_into('<IQ', packet, 4, n, 100000 + n * 10000)
+                packet[-1] = crc8(packet[:-1])
+                output.write(packet)
+        measure(read_capture(path), 200)[0].tofile(folder / (pos + '.f64'))
+
+
 def check(root):
+    full_length(root)
     files = [root / (name + '.bin') for name in POSITIONS]
     for i, file in enumerate(files):
         file.write_bytes(synthetic_capture(500 + i * 1000))
