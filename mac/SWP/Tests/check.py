@@ -6,6 +6,7 @@ import subprocess
 import sys
 import shutil
 import tempfile
+from usb_checks import check_usb
 
 app = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(app.parents[1] / 'tools'))
@@ -82,6 +83,7 @@ def check(root):
     subprocess.run(['swiftc', '-O', '-swift-version', '6', '-module-cache-path', str(root / 'cache'),
                     *sorted((app / 'Model').glob('*.swift')), *sorted((app / 'Tests').glob('*.swift')),
                     '-o', root / 'contract'], check=True)
+    check_usb(root)
     subprocess.run([root / 'contract', root, app / 'Example.json'], check=True)
 
 

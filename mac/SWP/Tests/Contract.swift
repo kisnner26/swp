@@ -3,6 +3,11 @@ import Foundation
 @main
 enum Contract {
     static func main() async throws {
+        let args = CommandLine.arguments
+        if args.count == 5 && args[1] == "--usb" {
+            try await USBChecks.run(args[2], URL(fileURLWithPath: args[3]), args[4])
+            return
+        }
         let directory = URL(fileURLWithPath: CommandLine.arguments[1])
         try RigChecks.run(directory)
         try await AnalysisChecks.run(directory)

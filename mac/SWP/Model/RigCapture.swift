@@ -16,12 +16,23 @@ struct RigCapture: Sendable {
         return crc
     }
 
+    static let blockSize = 419
+
+    static func validCRC(_ raw: UnsafeRawBufferPointer, offset: Int) -> Bool {
+        var crc: UInt8 = 0
+        let end = offset + blockSize - 1
+        for index in offset..<end {
+            crc = crcTable[Int(crc ^ raw[index])]
+        }
+        return crc == raw[end]
+    }
+
     let reference: [UInt16]
     let signal: [UInt16]
     let pairUs: Double
 
     init(_ data: Data) throws {
-        let size = 419
+        let size = Self.blockSize
         guard data.count >= 2 * size, data.count.isMultiple(of: size) else {
             throw Invalid("archivo demasiado corto o bloque final incompleto.")
         }
@@ -44,11 +55,7 @@ struct RigCapture: Sendable {
                 guard read(0) == UInt32(0x30505753), read(16) == UInt16(100) else {
                     throw invalid("cabecera swp0 incorrecta.")
                 }
-                var crc: UInt8 = 0
-                for index in offset..<(offset + size - 1) {
-                    crc = Self.crcTable[Int(crc ^ raw[index])]
-                }
-                guard crc == raw[offset + size - 1] else { throw invalid("crc8 incorrecto.") }
+                guard Self.validCRC(raw, offset: offset) else { throw invalid("crc8 incorrecto.") }
                 let sequence: UInt32 = read(4)
                 let timestamp: UInt64 = read(8)
                 if offset == 0 {
