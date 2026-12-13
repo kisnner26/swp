@@ -25,6 +25,7 @@
 		702DA10434B53F03F3967517 /* SessionSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AAB48386521C25825179B3 /* SessionSetup.swift */; };
 		7A2F7E9BC3651D32C10B6064 /* PositionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81C6934C0DF689136ECFD63F /* PositionView.swift */; };
 		7AC96EC37A4D9275014BB41C /* DevicePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4AD2156E421257B79AD4C3 /* DevicePanel.swift */; };
+		7CBB5D409A43C13D64DB591F /* DemoBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = E93E0ED5C67E354223D0F7A0 /* DemoBattery.swift */; };
 		B335DB0D3CEAB8B2FC98986B /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D3A785F5A422E8CDEC9DDE /* ReportView.swift */; };
 		C46BEE095495ACB58D3B4C22 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573270B56D6227B32F68F538 /* ComparisonView.swift */; };
 		C80094AA7089FB4AF86A3184 /* multiherramienta.png in Resources */ = {isa = PBXBuildFile; fileRef = AF728167F958AFD134A94052 /* multiherramienta.png */; };
@@ -54,6 +55,7 @@
 		B9F33E4F5E7D323C50EC1B7D /* ContrastExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastExplorer.swift; sourceTree = "<group>"; };
 		BDD5437D894E1B2FBCE55A9D /* CompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionApp.swift; sourceTree = "<group>"; };
 		D285356F2266D4EC94E2C9C7 /* SWP.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = SWP.icns; sourceTree = "<group>"; };
+		E93E0ED5C67E354223D0F7A0 /* DemoBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoBattery.swift; sourceTree = "<group>"; };
 		F132407D31B6D90D13E47FAE /* ReportComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportComparison.swift; sourceTree = "<group>"; };
 		F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualRig.swift; sourceTree = "<group>"; };
 		FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseProfile.swift; sourceTree = "<group>"; };
@@ -64,6 +66,7 @@
 			isa = PBXGroup;
 			children = (
 				63AFA2149631D67EBAAF9522 /* ContrastMap.swift */,
+				E93E0ED5C67E354223D0F7A0 /* DemoBattery.swift */,
 				61E0807F6D418C4DBAA37731 /* NativeAnalysis.swift */,
 				B03FB133C4152F9E67805775 /* OpticalReport.swift */,
 				FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */,
@@ -208,6 +211,7 @@
 				15DD23821AC76B970B923794 /* ContrastExplorer.swift in Sources */,
 				2743AF8C75C3B7C0F36897C5 /* ContrastMap.swift in Sources */,
 				595D10C1100ED17334DC68BA /* Dashboard.swift in Sources */,
+				7CBB5D409A43C13D64DB591F /* DemoBattery.swift in Sources */,
 				7AC96EC37A4D9275014BB41C /* DevicePanel.swift in Sources */,
 				0382F80A25C8E97ED730C242 /* NativeAnalysis.swift in Sources */,
 				1AF8CADD7AF2BA9EFB2FE773 /* OpticalReport.swift in Sources */,

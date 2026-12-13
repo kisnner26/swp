@@ -9,6 +9,11 @@ enum Contract {
             return
         }
         let directory = URL(fileURLWithPath: CommandLine.arguments[1])
+        var battery = DemoBattery()
+        battery.advance()
+        precondition(battery.glasses == 79 && battery.chargingCase == 92)
+        for _ in 0..<100 { battery.advance() }
+        precondition(!battery.canCharge && battery.glasses == 100 && battery.chargingCase == 81)
         try await VirtualRigChecks.run()
         try RigChecks.run(directory)
         try await AnalysisChecks.run(directory)
