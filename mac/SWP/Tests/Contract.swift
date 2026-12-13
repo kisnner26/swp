@@ -24,6 +24,13 @@ enum Contract {
         precondition(!bad.passed && bad.selected?.positionsMeetingThreshold == 2)
         precondition(custom.passed && !custom.standardCriteria && custom.requiredPositions == 2)
         precondition(custom.selected?.value(at: .bottom) != nil)
+        let identical = ReportComparison(good, reference: good)
+        precondition(identical.sameCriteria && identical.difference(.center) == 0)
+        precondition(!ReportComparison(bad, reference: custom).sameCriteria)
+        let aligned = ReportComparison(good, reference: example)
+        precondition(aligned.aligned && aligned.difference(.center) != nil)
+        let unavailable = ReportComparison(example, reference: good)
+        precondition(!unavailable.aligned && unavailable.difference(.center) == nil)
         for name in ["missing", "invalid", "contradiction", "oversize"] {
             do {
                 _ = try await load(name)
