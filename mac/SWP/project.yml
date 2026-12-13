@@ -18,6 +18,7 @@ targets:
     info:
       path: Info.plist
       properties:
+        CFBundleVersion: "2"
         CFBundleIconFile: SWP.icns
         NSPrincipalClass: NSApplication
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
