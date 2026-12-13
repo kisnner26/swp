@@ -29,7 +29,7 @@ def check(root):
     subprocess.run(['swiftc', '-swift-version', '6', '-module-cache-path', str(root / 'cache'),
                     app / 'Model/OpticalReport.swift', app / 'Tests/Contract.swift',
                     '-o', root / 'contract'], check=True)
-    subprocess.run([root / 'contract', root], check=True)
+    subprocess.run([root / 'contract', root, app / 'Example.json'], check=True)
 
 
 if __name__ == '__main__':

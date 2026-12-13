@@ -7,6 +7,8 @@ enum Contract {
         func load(_ name: String) async throws -> OpticalReport {
             try await OpticalReport.load(directory.appending(path: name + "/summary.json"))
         }
+        let example = try await OpticalReport.load(URL(fileURLWithPath: CommandLine.arguments[2]))
+        precondition(example.synthetic == true && !example.passed && example.selected != nil)
         let good = try await load("pass")
         let bad = try await load("fail")
         let custom = try await load("custom")

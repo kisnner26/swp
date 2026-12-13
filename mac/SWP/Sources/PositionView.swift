@@ -16,7 +16,7 @@ struct PositionView: View {
             if let contrast {
                 Label(contrast >= threshold ? "alcanza el contraste" : "bajo el umbral",
                       systemImage: contrast >= threshold ? "checkmark.circle" : "minus.circle")
-                    .foregroundStyle(contrast >= threshold ? Color.accentColor : .white)
+                    .foregroundStyle(contrast >= threshold ? Color(red: 1, green: 0.95, blue: 0.39) : .white)
             } else {
                 Text("sin contraste válido")
             }

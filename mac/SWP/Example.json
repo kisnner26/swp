@@ -1,0 +1,50 @@
+{
+  "captures": {
+    "top": {
+      "blocks": 100,
+      "duration_s": 0.9999999999999998,
+      "pairs_per_s": 10000.000000000004,
+      "marker_refresh_hz": 119.76047904191617,
+      "marker_interval_error_p99_us": 66.66666666666606,
+      "averaged_periods": 59,
+      "signal_rail_fraction": 0.0
+    },
+    "center": {
+      "blocks": 100,
+      "duration_s": 0.9999999999999998,
+      "pairs_per_s": 10000.000000000004,
+      "marker_refresh_hz": 119.76047904191617,
+      "marker_interval_error_p99_us": 66.66666666666606,
+      "averaged_periods": 59,
+      "signal_rail_fraction": 0.0
+    },
+    "bottom": {
+      "blocks": 100,
+      "duration_s": 0.9999999999999998,
+      "pairs_per_s": 10000.000000000004,
+      "marker_refresh_hz": 119.76047904191617,
+      "marker_interval_error_p99_us": 66.66666666666606,
+      "averaged_periods": 59,
+      "signal_rail_fraction": 0.0
+    }
+  },
+  "dark_adc": 200,
+  "threshold": 0.6,
+  "min_width_ms": 2.5,
+  "fraction": 0.7,
+  "resolution_ms": 0.04166666666666667,
+  "passed": false,
+  "required_positions": 3,
+  "best_common_window": null,
+  "strongest_window_at_minimum_width_or_more": {
+    "start_ms": 5.458333333333,
+    "width_ms": 3.541666666667,
+    "contrast": {
+      "top": 0.5384400642080185,
+      "center": 0.5799999999999998,
+      "bottom": 0.4800000000000001
+    },
+    "positions_meeting_threshold": 0
+  },
+  "synthetic": true
+}

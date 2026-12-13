@@ -9,6 +9,10 @@ struct ReportView: View {
         VStack(alignment: .leading, spacing: 22) {
             HStack(alignment: .top) {
                 VStack(alignment: .leading, spacing: 10) {
+                    if report.synthetic == true {
+                        Text("ejemplo sintético  /  sin mediciones físicas")
+                            .font(.headline).foregroundStyle(.tint)
+                    }
                     Text(report.standardCriteria ? "gate 0   /   criterio estándar" : "exploración   /   criterio personalizado")
                         .font(.system(.callout, design: .monospaced)).foregroundStyle(.tint)
                     Text(report.passed ? "cumple el criterio del informe" : "no cumple el criterio del informe")

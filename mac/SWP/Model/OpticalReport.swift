@@ -32,6 +32,7 @@ struct OpticalReport: Decodable, Sendable {
         }
     }
 
+    let synthetic: Bool?
     let captures: [String: Capture]
     let threshold: Double
     let minWidthMs: Double

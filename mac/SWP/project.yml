@@ -8,6 +8,7 @@ targets:
     platform: macOS
     sources:
       - Model
+      - Example.json
       - Sources
       - path: ../../docs/planos/multiherramienta.png
         buildPhase: resources

@@ -73,6 +73,9 @@ struct Dashboard: View {
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
+                Button("ver ejemplo", action: showExample)
+                    .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.large)
+                    .disabled(reading)
                 Button("importar json", systemImage: "arrow.up.doc", action: chooseReport)
                     .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
                     .foregroundStyle(.black).controlSize(.extraLarge)
@@ -82,6 +85,14 @@ struct Dashboard: View {
             Text("criterio de referencia     /     contraste ≥ 0,60     ·     apertura ≥ 2,5 ms     ·     3 de 3 posiciones")
                 .font(.callout).foregroundStyle(.secondary)
         }
+    }
+
+    private func showExample() {
+        guard let url = Bundle.main.url(forResource: "Example", withExtension: "json") else {
+            issue = "no se encontró el ejemplo incluido."
+            return
+        }
+        receive(.success(url))
     }
 
     private func clear() { report = nil }
