@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct DevicePanel: View {
+    @State private var charge = DemoBattery()
     @State private var demo = false
     @State private var muted = true
     @State private var profile = "lectura"
@@ -26,12 +27,12 @@ struct DevicePanel: View {
                     Spacer()
                     Toggle("demo", isOn: $demo).toggleStyle(.switch)
                 }
-                Label(demo ? "simulación local" : "sin conexión a las gafas",
+                Label(status,
                       systemImage: demo ? "play.circle" : "antenna.radiowaves.left.and.right.slash")
                     .foregroundStyle(demo ? Color.yellow : .secondary)
                 HStack(spacing: 10) {
-                    battery("gafas", symbol: "eyeglasses", level: 78)
-                    battery("estuche", symbol: "case", level: 92)
+                    battery("gafas", symbol: "eyeglasses", level: charge.glasses)
+                    battery("estuche", symbol: "case", level: charge.chargingCase)
                 }
                 Picker("perfil", selection: $profile) {
                     ForEach(["lectura", "código", "descanso"], id: \.self) { Text($0).tag($0) }
@@ -56,7 +57,16 @@ struct DevicePanel: View {
             .background(.regularMaterial, in: .rect(cornerRadius: 26))
             .overlay { RoundedRectangle(cornerRadius: 26).stroke(.white.opacity(0.13)) }
         }
+        .task(id: demo && docked) {
+            while demo && docked && charge.canCharge {
+                do { try await Task.sleep(for: .seconds(2)) }
+                catch { return }
+                guard !Task.isCancelled && demo && docked else { return }
+                charge.advance()
+            }
+        }
         .onChange(of: demo) {
+            charge = DemoBattery()
             docked = false
             muted = true
             profile = "lectura"
@@ -67,6 +77,12 @@ struct DevicePanel: View {
                     Button("cerrar") { enlarged = false }.keyboardShortcut(.cancelAction).padding()
                 }
         }
+    }
+
+    private var status: String {
+        guard demo else { return "sin conexión a las gafas" }
+        guard docked else { return "simulación local" }
+        return charge.canCharge ? "simulación · cargando en estuche" : "simulación · carga completa"
     }
 
     @ViewBuilder private var product: some View {
@@ -83,7 +99,7 @@ struct DevicePanel: View {
             Label(name, systemImage: symbol).foregroundStyle(.secondary)
             HStack {
                 Text(demo ? "\(level) %" : "—").font(.title.weight(.medium)).monospacedDigit()
-                if demo && docked && name == "gafas" {
+                if demo && docked && charge.canCharge && name == "gafas" {
                     Image(systemName: "bolt.fill").foregroundStyle(.tint).accessibilityLabel("carga simulada")
                 }
             }
