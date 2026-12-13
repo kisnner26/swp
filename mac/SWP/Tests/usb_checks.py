@@ -12,7 +12,7 @@ def command(fd):
 
 
 def check_usb(root):
-    source = (root / 'session60/top.bin').read_bytes()[:41900]
+    source = (root / 'session60/top.bin').read_bytes()
     for mode in ('ok', 'corrupt', 'disconnect', 'cancel', 'idle', 'existing'):
         output = root / (mode + '.usb')
         if mode == 'existing':
