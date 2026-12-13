@@ -43,9 +43,12 @@ dos opt101 → adc1 dma → usb → [análisis](../tools/README.md). referencia 
 | pantalla → sondas | referencia fija en la primera columna y sonda móvil al 5, 50 y 95 % de altura | misma luminancia a = 0,8 y misma referencia en las tres tomas |
 | sondas → esp32-s3 | adc1 alterna gpio1 y gpio2 a 20 000 conversiones/s nominales | 100 pares por bloque, señal 50 µs después de referencia |
 | rig → usb | `S` inicia y `X` detiene. [serializador](../firmware/rig/src/packet.hpp) de 419 bytes por bloque | secuencia, crc8, temporización dma y continuidad |
+| usb → [captura en swift](../mac/SWP/Model/RigUSB.swift) | puerto serie usb nativo a 115200, 8n1. 6 000 bloques por archivo de 2 514 000 bytes | sincronizar con el bloque cero válido, validar la toma y publicar el archivo sin reemplazar otro |
 | [analizador](../tools/analyze_rig.py) → disco | tres binarios y nivel oscuro medido → tres mapas png y `summary.json` | rechazar archivos duplicados o corruptos y marcadores irregulares |
 | disco → [análisis nativo](../mac/SWP/Model/NativeAnalysis.swift) | tres tomas de señal y una medición de oscuridad, hasta 8 mib por archivo | comprobar integridad, cadencia y marcador. evaluar la misma apertura en las tres posiciones |
 | disco → [app swp](../mac/SWP/README.md) | lectura local del json, máximo 1 mib | verificar posiciones, umbrales, anchos y coherencia del resultado. sin envío de datos |
+
+la app espera hasta 3 s sin recibir datos y limita la lectura total a 65 s. intenta enviar `X` al finalizar, cancelar o fallar la lectura. el firmware no confirma la parada. la [prueba serie](../mac/SWP/Tests/usb_checks.py) usa un pseudoterminal con datos sintéticos y compara el archivo byte a byte. no mide el rendimiento del enlace físico.
 
 cada bloque usa little endian. bytes 0–3 para `SWP0`, 4–7 para la secuencia, 8–15 para el tiempo de fin de dma en µs, 16–17 para el número de pares y 18–417 para dos enteros de 16 bits por par. el byte 418 contiene el crc8 de los 418 anteriores. [prueba cruzada en c++ y python](../tools/test_packet.py).
 

@@ -2,6 +2,17 @@
 
 abre [el proyecto](SWP.xcodeproj) y ejecuta el esquema `SWP` con swift 6 en macos 14 o posterior. para probar la interfaz sin sensores, pulsa **ver ejemplo**. el ejemplo es sintético.
 
+## captura usb
+
+1. revisa el [montaje](../../hardware/rig/wiring.md) y las [precauciones por destellos](../../docs/safety.md). la app no inicia el patrón. usa el esp32-s3 con el [firmware del banco](../../firmware/rig) y el conector usb nativo.
+2. abre **usb** (⌘u). pulsa **actualizar** y selecciona el puerto `/dev/cu.usbmodem…` que corresponde al banco. el nombre del puerto no identifica el firmware. cierra otros lectores del puerto antes de comenzar.
+3. selecciona una carpeta local en un volumen con soporte para enlaces físicos, por ejemplo apfs. usa una carpeta nueva por ensayo. si retomas uno, comprueba que las tomas existentes correspondan al mismo montaje.
+4. con la sonda de señal tapada, pulsa **capturar 60 s** en `dark.bin`. destapa la sonda y realiza las tres tomas con el patrón a 0,8. mueve la sonda únicamente entre tomas. mantén fija la referencia.
+5. cada toma termina después de 6 000 bloques, unos 60 segundos a la cadencia nominal. **cancelar** interrumpe la lectura. si se pierde la conexión, vuelve a conectar el banco, pulsa **actualizar** y repite la toma pendiente.
+6. **en carpeta** indica que el nombre ya existe. la app conserva esos archivos. **analizar ensayo** verifica las cuatro capturas y abre el informe. para repetir una toma guardada, conserva el original fuera de la carpeta y pulsa **actualizar**.
+
+la [prueba con puerto virtual](Tests/usb_checks.py) cubre recepción fragmentada, corrupción, desconexión, cancelación, espera agotada y destino existente. quedan por comprobar la conexión física y la repetibilidad óptica.
+
 ## analizar una carpeta
 
 1. revisa las [precauciones por destellos](../../docs/safety.md) antes de usar el patrón. sigue el [montaje](../../hardware/rig/wiring.md) y las [instrucciones de captura por usb](../../tools/README.md).
