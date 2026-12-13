@@ -45,9 +45,9 @@ abre [el visor](docs/planos/index.html) en local y selecciona **taller**. la sec
 
 ## probar la app de mac
 
-abre [swp en xcode](mac/SWP/SWP.xcodeproj) con swift 6 y ejecuta el esquema `SWP` en macos 14 o posterior. **ver ejemplo** carga un informe sintético sin destellos. **abrir informe** permite elegir el `summary.json` que produce el analizador. **planos** abre el dossier de construcción incluido.
+abre [swp en xcode](mac/SWP/SWP.xcodeproj) con swift 6 y ejecuta el esquema `SWP` en macos 14 o posterior. **ver ejemplo** abre tres mapas sintéticos sin destellos. cambia el inicio y el ancho de la apertura para comparar las tres posiciones. **planos** abre el dossier de construcción incluido.
 
-esta primera versión funciona en local. permite comparar el contraste de las tres posiciones en una misma apertura. no controla gafas ni captura ventanas o audio.
+para [analizar un ensayo](mac/SWP/README.md), elige **nuevo ensayo** y selecciona la carpeta con las capturas del banco. el cálculo se ejecuta en el mac sin python. **guardar** conserva los mapas en un json que puedes volver a abrir. la adquisición por usb sigue en la [herramienta de captura](tools/README.md). la app aún no controla gafas ni captura ventanas o audio.
 
 ## banco de pruebas
 

@@ -4,7 +4,7 @@
 
 ## alcance del sistema
 
-el banco de fase 0 mide si una misma apertura puede recuperar contraste en toda la pantalla. la app de mac lee sus informes. las gafas, el dictado y los accesorios siguen en diseño.
+el banco de fase 0 mide si una misma apertura puede recuperar contraste en toda la pantalla. la app de mac analiza las capturas y permite explorar los mapas de contraste. las gafas, el dictado y los accesorios siguen en diseño.
 
 ![diagrama de interfaces entre mac, gafas y estuche](planos/r06/08-sistema.svg)
 
@@ -44,9 +44,12 @@ dos opt101 → adc1 dma → usb → [análisis](../tools/README.md). referencia 
 | sondas → esp32-s3 | adc1 alterna gpio1 y gpio2 a 20 000 conversiones/s nominales | 100 pares por bloque, señal 50 µs después de referencia |
 | rig → usb | `S` inicia y `X` detiene. [serializador](../firmware/rig/src/packet.hpp) de 419 bytes por bloque | secuencia, crc8, temporización dma y continuidad |
 | [analizador](../tools/analyze_rig.py) → disco | tres binarios y nivel oscuro medido → tres mapas png y `summary.json` | rechazar archivos duplicados o corruptos y marcadores irregulares |
-| disco → [app swp](../mac/SWP) | lectura local del json, máximo 1 mib | verificar posiciones, umbrales, anchos y coherencia del resultado. sin envío de datos |
+| disco → [análisis nativo](../mac/SWP/Model/NativeAnalysis.swift) | tres tomas de señal y una medición de oscuridad, hasta 8 mib por archivo | comprobar integridad, cadencia y marcador. evaluar la misma apertura en las tres posiciones |
+| disco → [app swp](../mac/SWP/README.md) | lectura local del json, máximo 1 mib | verificar posiciones, umbrales, anchos y coherencia del resultado. sin envío de datos |
 
 cada bloque usa little endian. bytes 0–3 para `SWP0`, 4–7 para la secuencia, 8–15 para el tiempo de fin de dma en µs, 16–17 para el número de pares y 18–417 para dos enteros de 16 bits por par. el byte 418 contiene el crc8 de los 418 anteriores. [prueba cruzada en c++ y python](../tools/test_packet.py).
+
+al guardar un análisis nativo, el json incluye `phase_profiles` con 400 valores por posición. al abrirlo, la app reconstruye cada mapa de 400 inicios por 200 anchos. un informe sin perfiles conserva la lectura del resumen. el cursor de exploración es temporal y no cambia el dictamen guardado.
 
 la app prioriza `best_common_window`, incluso si resulta demasiado corta. si falta, muestra `strongest_window_at_minimum_width_or_more`. el marcador p99 es un error óptico en µs. el p99 de pattern describe intervalos de presentación en ms. un informe coherente no acredita que la captura sea física. [prueba de integración con swift](../mac/SWP/Tests/check.py).
 
