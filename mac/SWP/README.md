@@ -54,3 +54,5 @@ el análisis nativo exige contraste ≥ 0,60 en las tres posiciones con una aper
 abre un informe con una apertura evaluable y pulsa **comparar**. elige **abrir referencia** para cargar otro json o **usar ejemplo** para comparar con el ensayo sintético incluido. el informe abierto se conserva.
 
 la tabla resta el contraste de referencia al actual en cada posición. usa la apertura seleccionada por el informe actual, independientemente del cursor del mapa. cuando la referencia tiene otra apertura, la app recalcula su contraste con los perfiles de fase. si faltan los perfiles y las aperturas difieren, se omite la diferencia. los criterios distintos generan una advertencia. un origen sin verificar no demuestra que haya una medición física.
+
+**exportar csv** guarda una fila por posición con la apertura en ms, ambos contrastes, la diferencia y el origen declarado de cada informe. las últimas columnas indican si se pudo igualar la apertura y si coinciden los criterios. las celdas sin valor quedan vacías. el archivo usa utf-8, coma entre campos y punto decimal. conserva los json para volver a analizar los perfiles.
