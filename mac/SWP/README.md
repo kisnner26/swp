@@ -48,3 +48,9 @@ el análisis nativo exige contraste ≥ 0,60 en las tres posiciones con una aper
 **guardar** exporta el informe original con los perfiles de fase si están disponibles. conserva los binarios para repetir el análisis. **abrir informe** también admite el `summary.json` de python, que solo contiene el resumen. el límite del json es 1 mib.
 
 [contrato de datos](../../docs/architecture.md#contrato-de-datos) · [pruebas de integración](Tests/check.py)
+
+## comparar informes
+
+abre un informe con una apertura evaluable y pulsa **comparar**. elige **abrir referencia** para cargar otro json o **usar ejemplo** para comparar con el ensayo sintético incluido. el informe abierto se conserva.
+
+la tabla resta el contraste de referencia al actual en cada posición. usa la apertura seleccionada por el informe actual, independientemente del cursor del mapa. cuando la referencia tiene otra apertura, la app recalcula su contraste con los perfiles de fase. si faltan los perfiles y las aperturas difieren, se omite la diferencia. los criterios distintos generan una advertencia. un origen sin verificar no demuestra que haya una medición física.
