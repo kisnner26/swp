@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 struct ComparisonView: View {
     let report: OpticalReport
     @Environment(\.dismiss) private var dismiss
+    @State private var exporting = false
     @State private var importing = false
     @State private var loading = false
     @State private var result: ReportComparison?
@@ -24,6 +25,12 @@ struct ComparisonView: View {
                 Button("usar ejemplo") {
                     if let url = Bundle.main.url(forResource: "Example", withExtension: "json") { load(url) }
                 }
+                Spacer()
+                Button("exportar csv", systemImage: "square.and.arrow.down") {
+                    errorText = nil
+                    exporting = true
+                }
+                .disabled(result == nil)
                 if loading { ProgressView().controlSize(.small) }
             }
             .disabled(loading)
@@ -71,6 +78,10 @@ struct ComparisonView: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(28)
         .frame(width: 600, alignment: .leading)
+        .fileExporter(isPresented: $exporting, document: result.map(ComparisonFile.init),
+                      contentType: .commaSeparatedText, defaultFilename: "comparacion-swp") { outcome in
+            if case .failure = outcome { errorText = "no se pudo guardar el csv." }
+        }
         .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { selection in
             switch selection {
             case .success(let url): load(url)
