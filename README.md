@@ -6,6 +6,16 @@ swp combina gafas de obturación activa, una app propia y un estuche modular. el
 
 **fase 0 · validación óptica pendiente.** la imagen muestra el concepto industrial. falta demostrar cuánto contraste recuperan las gafas y qué parte del murmullo entiende una persona cercana. no usar con información confidencial.
 
+## mis gafas
+
+capturas reales de la [app de macos](mac/SWP/README.md). sin conexión, la app deja los niveles de batería en blanco. activa **demo** para probar perfiles y controles sin hardware ni grabación.
+
+| sin conexión | carga simulada |
+|---|---|
+| [![mis gafas sin telemetría](docs/capturas/mis-gafas.png)](docs/capturas/mis-gafas.png) | [![gafas al 80 % y estuche al 91 % durante la demostración](docs/capturas/mis-gafas-carga.png)](docs/capturas/mis-gafas-carga.png) |
+
+pulsa **en estuche** para simular la carga y **retirar gafas** para pausarla. desactivar la demo reinicia los valores. los porcentajes y la velocidad son ilustrativos.
+
 ## cómo se usaría
 
 - **privacidad visual.** eliges una ventana en el mac. la pantalla alterna la imagen y su complemento a 120 hz. los obturadores se sincronizan para que puedas leerla. la protección prevista no cubre capturas de software ni cámaras rápidas.
