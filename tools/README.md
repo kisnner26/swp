@@ -8,7 +8,7 @@ python tools/analyze_rig.py --selftest
 python tools/test_packet.py
 ```
 
-la segunda prueba usa un compilador c++17 local para comprobar dos bloques del serializador del firmware con el lector de python. simula las muestras del adc. queda pendiente compilar para el esp32-s3 y probar el enlace usb real.
+la segunda prueba usa un compilador c++17 local para comprobar dos bloques del serializador del firmware con el lector de python. simula las muestras del adc. el firmware compila para el esp32-s3. falta probar el enlace usb real.
 
 mantén la sonda de referencia fija sobre el marcador y usa el nivel 0.8 en las tres capturas. mide el código oscuro de la sonda de señal según [el cableado](../hardware/rig/wiring.md). cambia de posición con el rig detenido.
 

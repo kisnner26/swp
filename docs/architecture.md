@@ -1,8 +1,12 @@
 # swp · arquitectura y gate 0
 
+[banco](#banco-de-medición) · [datos](#contrato-de-datos) · [sincronía](#sincronía-de-las-gafas) · [voz](#voz-y-permisos) · [mecánica](#integración-mecánica)
+
 ## alcance del sistema
 
-swp busca que una persona pueda trabajar con su mac en un espacio compartido, controlar qué ventana se ve, dictar una instrucción sin hablar a volumen normal y manejar herramientas de escritorio desde las gafas. la [arquitectura funcional](planos/r06/08-sistema.svg) reparte el trabajo entre tres piezas. el recorrido siguiente describe el diseño propuesto.
+el banco de fase 0 mide si una misma apertura puede recuperar contraste en toda la pantalla. la app de mac lee sus informes. las gafas, el dictado y los accesorios siguen en diseño.
+
+![diagrama de interfaces entre mac, gafas y estuche](planos/r06/08-sistema.svg)
 
 | componente | responsabilidad | si se pierde el enlace |
 |---|---|---|
@@ -10,11 +14,15 @@ swp busca que una persona pueda trabajar con su mac en un espacio compartido, co
 | app complementaria y mac | gestionar emparejamiento, batería, permisos y calibración. procesar la ventana en el mac y presentar la transcripción local para revisión | ocultar la ventana protegida y conservar el texto sin enviarlo |
 | estuche modular | alojar pantalla y accesorios intercambiables para infrarrojos en equipos propios, etiquetas nfc de inventario y sensores de banco | suspender la acción del accesorio sin interrumpir la función óptica |
 
-la prueba de [dictado](planos/dictado.md) empieza con audio usb externo. el envío a claude o codex requeriría confirmación. la transcripción local y el procesamiento posterior por el agente son etapas distintas. las mediciones de audibilidad son independientes del gate óptico.
+## voz y permisos
 
-la [revisión mecánica 06](planos/r06/README.md) deja abiertos el plegado, el anclaje y el espacio para electrónica. antes de integrar accesorios hay que comparar la sincronía óptica con y sin actividad de audio y radio. el [plan de validación](../PLAN.md) describe las pruebas pendientes.
+el [ensayo acústico](planos/dictado.md) empieza con audio usb externo. al mantener pulsado el botón se captaría el murmullo. al soltarlo, el mac transcribiría el audio en local, descartaría la grabación y mostraría un borrador. cancelar debe impedir el envío. solo tras confirmar se compartiría texto con el agente. evaluar por separado si terceros detectan voz y si entienden palabras.
 
-## hipótesis óptica
+## integración mecánica
+
+el [alojamiento](planos/r06/04-patilla.svg) reserva 54 × 10 × 5 mm. el módulo de referencia plano invade 3,2 mm del ancho. comparar una placa más estrecha con un cambio de sección. ensayar el [plegado](planos/r06/05-planta.svg) y la [articulación](planos/r06/07-bisagra.svg) en maqueta antes de fijar la salida del cable. repetir la medición de sincronía con y sin actividad de audio, radio y accesorios.
+
+## sincronía de las gafas
 
 ventana elegida → textura lineal → par metal → panel a 120 Hz → obturador global. en el diseño futuro, capturar una vez por par y retener la misma textura hasta terminarlo. para luminancia normalizada L, usar A = 0.5 + k(L − 0.5), 0 ≤ k ≤ 1, y B = 1 − A. codificar a srgb tras invertir. la media aritmética es 0.5. la cancelación perceptual requiere tiempos simétricos y respuesta adecuada del panel, ambos sin verificar.
 
@@ -22,13 +30,29 @@ ventana elegida → textura lineal → par metal → panel a 120 Hz → obturado
 - ruta a, alternativa. fotodiodo sobre parche de esquina para realimentar el pll. deja una referencia visible. decidir por jitter medido. separar nivel lógico de apertura de polaridad eléctrica. alternar polaridad entre períodos energizados para balance dc.
 - límites previstos, sin verificar. una captura de software o cámara con exposición menor de 1/120 s puede revelar la imagen. riesgo de parpadeo periférico. el resto de la pantalla pierde aproximadamente la mitad de luz con apertura del 50 % y más con ventanas estrechas. no usar con secretos.
 
-## ensayo previo a pcb
+## banco de medición
 
 solo patrón uniforme, sin captura ni gafas. la app solicita 120 Hz mediante CAMetalDisplayLink. el sistema puede variar la frecuencia. [presentedTime](https://developer.apple.com/documentation/metal/mtldrawable/presentedtime) mide presentación, no emisión óptica. registrar stderr durante al menos 61 s. cada informe cubre ≥60 s, con percentiles en ms, huecos estimados en períodos de 1/120 s e intervalos inválidos. descartar tomas con caídas, cadencia incorrecta o referencia contaminada.
 
 dos opt101 → adc1 dma → usb → [análisis](../tools/README.md). referencia fija en columna izquierda, blanca en A. señal móvil arriba, centro y abajo. repetir según [montaje](../hardware/rig/wiring.md). usar escala nativa 1:1 y otra pantalla de control o ejecución diferida para evitar tapar el patrón. el barrido y la respuesta del lcd podrían dejar solo 25–35 % de filas limpias con respuesta de 3 ms. estimación sin verificar.
 
-**regla**. para una misma apertura (s,w) en las tres tomas, integrar luz corregida en esa ventana y otra desplazada medio ciclo. exigir (A−B)/(A+B) ≥ 0.6 con w ≥ 2.5 ms en ≥ 70 % de posiciones, es decir 3/3. con 0.8 frente a 0.2 el ideal es exactamente 0.6. cualquier mezcla reduce el margen a cero. repetir cerca del límite y revisar linealidad, oscuridad y recorte. tres puntos no acreditan cobertura continua ni seguridad. resultado pendiente.
+## contrato de datos
+
+| tramo | datos | comprobación |
+|---|---|---|
+| pantalla → sondas | referencia fija en la primera columna y sonda móvil al 5, 50 y 95 % de altura | misma luminancia a = 0,8 y misma referencia en las tres tomas |
+| sondas → esp32-s3 | adc1 alterna gpio1 y gpio2 a 20 000 conversiones/s nominales | 100 pares por bloque, señal 50 µs después de referencia |
+| rig → usb | `S` inicia y `X` detiene. [serializador](../firmware/rig/src/packet.hpp) de 419 bytes por bloque | secuencia, crc8, temporización dma y continuidad |
+| [analizador](../tools/analyze_rig.py) → disco | tres binarios y nivel oscuro medido → tres mapas png y `summary.json` | rechazar archivos duplicados o corruptos y marcadores irregulares |
+| disco → [app swp](../mac/SWP) | lectura local del json, máximo 1 mib | verificar posiciones, umbrales, anchos y coherencia del resultado. sin envío de datos |
+
+cada bloque usa little endian. bytes 0–3 para `SWP0`, 4–7 para la secuencia, 8–15 para el tiempo de fin de dma en µs, 16–17 para el número de pares y 18–417 para dos enteros de 16 bits por par. el byte 418 contiene el crc8 de los 418 anteriores. [prueba cruzada en c++ y python](../tools/test_packet.py).
+
+la app prioriza `best_common_window`, incluso si resulta demasiado corta. si falta, muestra `strongest_window_at_minimum_width_or_more`. el marcador p99 es un error óptico en µs. el p99 de pattern describe intervalos de presentación en ms. un informe coherente no acredita que la captura sea física. [prueba de integración con swift](../mac/SWP/Tests/check.py).
+
+## decisión del gate 0
+
+para una misma apertura (s,w) en las tres tomas, integrar luz corregida en esa ventana y otra desplazada medio ciclo. exigir (A−B)/(A+B) ≥ 0.6 con w ≥ 2.5 ms en ≥ 70 % de posiciones, es decir 3/3. con 0.8 frente a 0.2 el ideal es exactamente 0.6. cualquier mezcla reduce el margen a cero. repetir cerca del límite y revisar linealidad, oscuridad y recorte. tres puntos no acreditan cobertura continua ni seguridad. resultado pendiente.
 
 si falla, detener antes de pcb. explorar panel más rápido o con iluminación estroboscópica, apertura segmentada por filas o menor zona útil. ensayar otro ancho o contraste solo como diagnóstico. repetir el gate original antes de avanzar.
 
