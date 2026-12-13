@@ -11,7 +11,7 @@ struct Dashboard: View {
     @State private var reportID = UUID()
     @State private var reading = false
     @State private var issue: String?
-    @ScaledMetric private var titleSize = 42
+    @ScaledMetric private var titleSize = 32
     private let lemon = Color(red: 1, green: 0.95, blue: 0.39)
 
     var body: some View {
@@ -19,7 +19,7 @@ struct Dashboard: View {
             HStack {
                 Text("swp").font(.title.bold()).tracking(-1)
                 Divider().frame(height: 18).padding(.horizontal, 8)
-                Text("laboratorio óptico").foregroundStyle(.secondary)
+                Text(report == nil ? "mis gafas" : "laboratorio óptico").foregroundStyle(.secondary)
                 Spacer()
                 Button("usb", systemImage: "cable.connector") { usb = true }
                     .keyboardShortcut("u").disabled(reading)
@@ -78,25 +78,12 @@ struct Dashboard: View {
 
     private var cover: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Image("multiherramienta")
-                .resizable()
-                .scaledToFit()
-                .accessibilityLabel("diseño conceptual de las gafas y el estuche modular")
-                .overlay(alignment: .bottomLeading) {
-                    Text("cristal 06   /   concepto")
-                        .font(.system(.caption, design: .monospaced))
-                        .padding(.vertical, 8).padding(.horizontal, 14)
-                        .background(.thinMaterial, in: Capsule())
-                        .padding(18)
-                }
-                .frame(maxWidth: .infinity, maxHeight: 365)
-                .background(.black.opacity(0.3))
-                .clipShape(.rect(cornerRadius: 24))
+            DevicePanel()
             HStack {
                 VStack(alignment: .leading, spacing: 9) {
-                    Text("gate 0   /   sin informe").font(.system(.callout, design: .monospaced)).foregroundStyle(lemon)
+                    Text("laboratorio óptico").font(.system(.callout, design: .monospaced)).foregroundStyle(lemon)
                     Text("contraste óptico").font(.system(size: titleSize, weight: .light, design: .rounded))
-                    Text("analiza tres capturas del banco o abre un informe guardado.")
+                    Text("analiza las tres posiciones del banco óptico.")
                         .foregroundStyle(.secondary)
                 }
                 Spacer()
@@ -105,7 +92,7 @@ struct Dashboard: View {
                     .disabled(reading)
                 Button("analizar capturas", systemImage: "folder.badge.plus", action: beginSession)
                     .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
-                    .foregroundStyle(.black).controlSize(.extraLarge)
+                    .controlSize(.extraLarge)
                     .disabled(reading)
             }
             Divider()
