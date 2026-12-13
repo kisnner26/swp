@@ -5,6 +5,7 @@ struct ReportView: View {
     let maps: [OpticalReport.Position: ContrastMap]
     let export: () -> Void
     @State private var exploring = false
+    @State private var comparing = false
     let close: () -> Void
     @ScaledMetric private var titleSize = 38
 
@@ -27,7 +28,15 @@ struct ReportView: View {
                 Button("cerrar informe", systemImage: "xmark", action: close)
                     .buttonStyle(.bordered).controlSize(.large)
             }
-            Text("contraste ≥ \(decimal(report.threshold))   ·   apertura ≥ \(decimal(report.minWidthMs)) ms   ·   mínimo \(report.requiredPositions) de 3")
+            HStack {
+                Text("contraste ≥ \(decimal(report.threshold))   ·   apertura ≥ \(decimal(report.minWidthMs)) ms   ·   mínimo \(report.requiredPositions) de 3")
+                Spacer()
+                Button("comparar", systemImage: "rectangle.split.2x1") { comparing = true }
+                    .disabled(report.selected == nil)
+            }
+            .sheet(isPresented: $comparing) {
+                ComparisonView(report: report).preferredColorScheme(.dark)
+            }
             if !maps.isEmpty {
                 Picker("vista", selection: $exploring) {
                     Text("resumen").tag(false)
