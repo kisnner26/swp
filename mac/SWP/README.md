@@ -77,7 +77,7 @@ elige placa, procesador, batería o micrófono para inspeccionar la patilla dere
 
 ## vincular gafas
 
-en **mis gafas → vincular → simular**, elige una montura, pulsa **simular detección** y confirma el modelo. la guía muestra la montura elegida, los perfiles, el indicador de micrófono, la carga y el despiece. **guía** permite repetirla sin conectar hardware. **mi vínculo → desconectar** libera el selector de modelos.
+en **mis gafas → vincular → simular**, elige una montura, pulsa **simular detección** y confirma el modelo. la guía muestra la montura elegida, los perfiles, el indicador de micrófono, la carga y el despiece. arrastra el modelo para girarlo. prueba **abrir patillas** y **restablecer vista** en el primer paso. **guía** permite repetirla sin conectar hardware. **mi vínculo → desconectar** libera el selector de modelos.
 
 para el hardware, elige **bluetooth → buscar gafas** y autoriza bluetooth en macos. selecciona el identificador del dispositivo, verifica la montura detectada y confirma. la app recuerda localmente el identificador del periférico confirmado y lo marca como guardado en futuras búsquedas. olvidar la referencia local no elimina vínculos de macos. la demo no guarda identificadores bluetooth.
 

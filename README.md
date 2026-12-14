@@ -8,13 +8,31 @@ swp combina gafas de obturación activa, una app propia y un estuche modular. el
 
 ## mis gafas
 
-capturas reales de la [app de macos](mac/SWP/README.md). sin conexión, la app deja los niveles de batería en blanco. activa **demo** para probar perfiles y controles sin hardware ni grabación.
+capturas reales de la [app de macos](mac/SWP/README.md) en modo demo. haz clic en cada imagen para ampliarla. en la app, arrastra la montura para girarla y pulsa **patillas** para abrirla o plegarla.
 
-| sin conexión | carga simulada |
+| cristal 06 · sol | aire 01 · transparentes |
 |---|---|
-| [![mis gafas sin telemetría](docs/capturas/mis-gafas.png)](docs/capturas/mis-gafas.png) | [![gafas al 80 % y estuche al 91 % durante la demostración](docs/capturas/mis-gafas-carga.png)](docs/capturas/mis-gafas-carga.png) |
+| [![cristal 06 de frente](docs/capturas/cristal-06.png)](docs/capturas/cristal-06.png) | [![aire 01 con patillas abiertas](docs/capturas/aire-01.png)](docs/capturas/aire-01.png) |
+| **órbita 02 · redondas** | **horizonte 03 · aviador** |
+| [![órbita 02 con cristales ámbar](docs/capturas/orbita-02.png)](docs/capturas/orbita-02.png) | [![horizonte 03 con doble puente](docs/capturas/horizonte-03.png)](docs/capturas/horizonte-03.png) |
 
-pulsa **en estuche** para simular la carga y **retirar gafas** para pausarla. desactivar la demo reinicia los valores. los porcentajes y la velocidad son ilustrativos.
+### vista interna
+
+abre **componentes** para ver ambas patillas en la montura elegida. mueve **separación** para sacar las placas de la carcasa o elige **placa** para inspeccionar una de ellas. la distribución es conceptual.
+
+| vista general | patilla derecha |
+|---|---|
+| [![cristal 06 con ambas placas visibles](docs/capturas/interna-general.png)](docs/capturas/interna-general.png) | [![placa y batería en la patilla derecha](docs/capturas/interna-detalle.png)](docs/capturas/interna-detalle.png) |
+
+### vinculación
+
+en **mis gafas → vincular → simular**, elige un modelo, pulsa **simular detección** y luego **confirmar demo**. la guía de cinco pasos permite explorar la montura, los perfiles, el micrófono, la carga y los componentes.
+
+| 1 · elegir modelo | 2 · confirmar detección | 3 · probar la montura |
+|---|---|---|
+| [![selector de modelo de prueba](docs/capturas/vincular-01.png)](docs/capturas/vincular-01.png) | [![confirmación de cristal 06](docs/capturas/vincular-02.png)](docs/capturas/vincular-02.png) | [![guía con las patillas abiertas](docs/capturas/vincular-03.png)](docs/capturas/vincular-03.png) |
+
+la demo simula la conexión y la batería sin grabar audio. la vinculación física requiere implementar el [servicio bluetooth en las gafas](firmware/glasses/README.md) y validarlo con hardware.
 
 ## cómo se usaría
 
