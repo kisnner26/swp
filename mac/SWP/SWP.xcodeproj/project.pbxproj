@@ -34,6 +34,7 @@
 		B335DB0D3CEAB8B2FC98986B /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D3A785F5A422E8CDEC9DDE /* ReportView.swift */; };
 		C46BEE095495ACB58D3B4C22 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573270B56D6227B32F68F538 /* ComparisonView.swift */; };
 		DAF61B13EE2D053B9889E0A3 /* Eyewear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A95E75FD1ADCE82B06F977 /* Eyewear.swift */; };
+		E3A0631B63B1157F9E9C1B03 /* LinkAssistant.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF39398AEC473816CFFE109D /* LinkAssistant.swift */; };
 		F504E45EECCBCC9DF4EF9521 /* DevicePose.swift in Sources */ = {isa = PBXBuildFile; fileRef = C61AFF3F1423B82B80CF8432 /* DevicePose.swift */; };
 		F52FD88D9AA96BA1B5ADA4AE /* VirtualRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */; };
 		F9265D6524062E691B476EE3 /* GlassesScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A4103FD4FE13A39845E4AE /* GlassesScene.swift */; };
@@ -72,6 +73,7 @@
 		D285356F2266D4EC94E2C9C7 /* SWP.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = SWP.icns; sourceTree = "<group>"; };
 		DFDACA31F46809844492BC85 /* GlassesViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesViewer.swift; sourceTree = "<group>"; };
 		E93E0ED5C67E354223D0F7A0 /* DemoBattery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoBattery.swift; sourceTree = "<group>"; };
+		EF39398AEC473816CFFE109D /* LinkAssistant.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LinkAssistant.swift; sourceTree = "<group>"; };
 		F132407D31B6D90D13E47FAE /* ReportComparison.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportComparison.swift; sourceTree = "<group>"; };
 		F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VirtualRig.swift; sourceTree = "<group>"; };
 		FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhaseProfile.swift; sourceTree = "<group>"; };
@@ -140,6 +142,7 @@
 				858DB20D9FE0B4488424B516 /* GlassesLink.swift */,
 				56A4103FD4FE13A39845E4AE /* GlassesScene.swift */,
 				DFDACA31F46809844492BC85 /* GlassesViewer.swift */,
+				EF39398AEC473816CFFE109D /* LinkAssistant.swift */,
 				81C6934C0DF689136ECFD63F /* PositionView.swift */,
 				939E18F5322ED66648ABEDB6 /* ReportFile.swift */,
 				02D3A785F5A422E8CDEC9DDE /* ReportView.swift */,
@@ -235,6 +238,7 @@
 				FF913479852F5B010D11037B /* GlassesLink.swift in Sources */,
 				F9265D6524062E691B476EE3 /* GlassesScene.swift in Sources */,
 				11471A461EDADBDE690D7CC5 /* GlassesViewer.swift in Sources */,
+				E3A0631B63B1157F9E9C1B03 /* LinkAssistant.swift in Sources */,
 				0382F80A25C8E97ED730C242 /* NativeAnalysis.swift in Sources */,
 				1AF8CADD7AF2BA9EFB2FE773 /* OpticalReport.swift in Sources */,
 				F9D2CE8102DCAAD2F555D213 /* PhaseProfile.swift in Sources */,

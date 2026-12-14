@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct DeviceMemory: View {
+    let connected: Bool
     let style: Eyewear
     let profile: String
     let demo: Bool
@@ -20,7 +21,7 @@ struct DeviceMemory: View {
                 Spacer()
                 Button("cerrar") { dismiss() }.keyboardShortcut(.cancelAction)
             }
-            Label("memoria de las gafas · sin conexión", systemImage: "eyeglasses")
+            Label(connected ? "memoria de las gafas · lectura no disponible" : "memoria de las gafas · sin conexión", systemImage: "eyeglasses")
             Text("solo puedes consultar datos de este mac. la demo no registra voz ni crea transcripciones.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Divider()

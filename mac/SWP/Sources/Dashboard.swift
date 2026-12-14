@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct Dashboard: View {
+    @StateObject private var link = GlassesLink()
     @State private var report: OpticalReport?
     @State private var maps = [OpticalReport.Position: ContrastMap]()
     @State private var usb = false
@@ -41,7 +42,7 @@ struct Dashboard: View {
                     ReportView(report: report, maps: maps, export: export, close: clear)
                         .id(reportID)
                 } else {
-                    DevicePanel()
+                    DevicePanel(link: link)
                 }
             }
             .padding(.horizontal, 28)

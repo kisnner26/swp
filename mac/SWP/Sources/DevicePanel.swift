@@ -1,6 +1,9 @@
 import SwiftUI
 
 struct DevicePanel: View {
+    @ObservedObject var link: GlassesLink
+    @State private var pairing = false
+    @State private var guide = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var charge = DemoBattery()
     @State private var demo = true
@@ -28,6 +31,19 @@ struct DevicePanel: View {
     var body: some View {
         VStack(spacing: 10) {
             Text(style.name).font(.system(size: 32, weight: .semibold, design: .rounded))
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .leading) {
+                    Button(link.connected == nil ? "vincular" : "mi vínculo", systemImage: "link") {
+                        guide = false
+                        pairing = true
+                    }.disabled(moving || docked)
+                }
+                .overlay(alignment: .trailing) {
+                    Button("guía", systemImage: "book") { guide = true; pairing = true }
+                }
+                .sheet(isPresented: $pairing) {
+                    LinkAssistant(link: link, current: style, guide: guide)
+                }
             HStack(spacing: 18) {
                 battery("gafas", charge.glasses)
                 battery("estuche", charge.chargingCase)
@@ -40,7 +56,7 @@ struct DevicePanel: View {
                     }
                 }
                 .labelsHidden().pickerStyle(.segmented)
-                .frame(maxWidth: 420).disabled(docked || moving)
+                .frame(maxWidth: 420).disabled(docked || moving || link.connected != nil)
             }
             ZStack {
                 Ellipse().fill(.black.opacity(0.16))
@@ -151,14 +167,22 @@ struct DevicePanel: View {
                 .padding(.top, 10)
             }
             HStack {
-                Toggle("demo", isOn: $demo).toggleStyle(.switch).controlSize(.small).disabled(moving)
+                Toggle("demo", isOn: $demo).disabled(link.connected != nil).toggleStyle(.switch).controlSize(.small).disabled(moving)
                 Text(status).foregroundStyle(.secondary)
             }.font(.callout).padding(.top, 8)
         }
         .frame(maxWidth: 600)
         .frame(maxWidth: .infinity)
         .onAppear { profile = profiles.firstIndex(of: savedProfile) ?? 0 }
-        .sheet(isPresented: $storage) { DeviceMemory(style: style, profile: profiles[profile], demo: demo) }
+        .onChange(of: link.phase, initial: true) {
+            if let model = link.connected {
+                style = model
+                demo = link.simulated
+            } else if case .failure = link.phase {
+                demo = false
+            }
+        }
+        .sheet(isPresented: $storage) { DeviceMemory(connected: link.connected != nil && !link.simulated, style: style, profile: profiles[profile], demo: demo) }
         .task(id: target) {
             let destination = target
             let start = time
@@ -198,16 +222,21 @@ struct DevicePanel: View {
 
     private var status: String {
         if moving { return docked ? "guardando en estuche…" : (time > 1 ? "retirando gafas…" : (folded ? "plegando…" : "abriendo…")) }
+        if case .failure(let message) = link.phase { return message }
+        if link.connected != nil && !link.simulated { return "bluetooth conectado · solo lectura" }
         guard demo else { return "sin conexión a las gafas" }
         if docked { return charge.canCharge ? "carga simulada en curso" : "carga simulada completa" }
         return "simulación local · sin grabación ni conexión física"
     }
 
     private func battery(_ name: String, _ value: Int) -> some View {
-        HStack(spacing: 5) {
+        let percent: Int? = demo ? value : (name == "gafas" ? link.battery : nil)
+        let symbol = demo && docked && !moving && name == "gafas" && charge.canCharge
+            ? "battery.100.bolt" : "battery." + String(Int((Double(percent ?? 0) / 25).rounded()) * 25)
+        return HStack(spacing: 5) {
             Text(name)
-            Image(systemName: demo ? (docked && name == "gafas" && charge.canCharge ? "battery.100.bolt" : (value < 88 ? "battery.75" : "battery.100")) : "battery.0")
-            Text(demo ? "\(value) %" : "—")
+            Image(systemName: symbol)
+            Text(percent.map { "\($0) %" } ?? "—")
         }
     }
 
