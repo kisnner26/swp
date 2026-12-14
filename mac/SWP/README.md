@@ -74,3 +74,11 @@ la demo arranca activa. pulsa **perfil** para alternar entre lectura, código y 
 elige placa, procesador, batería o micrófono para inspeccionar la patilla derecha. arrastra para girar, ajusta el aumento y pulsa **centrar** para recuperar el encuadre. la distribución y las inscripciones son conceptuales. las pistas no representan un circuito validado para fabricación.
 
 **datos guardados** permite guardar el perfil de demostración en las preferencias locales del mac, olvidarlo o consultar un json exportado. el modelo se recuerda automáticamente. el perfil se conserva al pulsar guardar. no hay lectura de memoria física de las gafas.
+
+## vincular gafas
+
+en **mis gafas → vincular → simular**, elige una montura, pulsa **simular detección** y confirma el modelo. la guía muestra la montura elegida, los perfiles, el indicador de micrófono, la carga y el despiece. **guía** permite repetirla sin conectar hardware. **mi vínculo → desconectar** libera el selector de modelos.
+
+para el hardware, elige **bluetooth → buscar gafas** y autoriza bluetooth en macos. selecciona el identificador del dispositivo, verifica la montura detectada y confirma. la app recuerda localmente el identificador del periférico confirmado y lo marca como guardado en futuras búsquedas. olvidar la referencia local no elimina vínculos de macos. la demo no guarda identificadores bluetooth.
+
+la conexión física requiere que las gafas implementen el [contrato ble](../../firmware/glasses/README.md). el esp32-s3 del banco usb no anuncia este servicio. los controles de la guía son simulaciones. la batería del estuche permanece sin lectura en el modo físico.
