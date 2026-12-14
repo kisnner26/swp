@@ -81,7 +81,7 @@ def check(root):
         (root / name).mkdir()
         (root / name / 'summary.json').write_text(data)
     subprocess.run(['swiftc', '-O', '-swift-version', '6', '-module-cache-path', str(root / 'cache'),
-                    *sorted((app / 'Model').glob('*.swift')), *sorted((app / 'Tests').glob('*.swift')),
+                    app / 'Sources' / 'GlassesLink.swift', *sorted((app / 'Model').glob('*.swift')), *sorted((app / 'Tests').glob('*.swift')),
                     '-o', root / 'contract'], check=True)
     check_usb(root)
     subprocess.run([root / 'contract', root, app / 'Example.json'], check=True)

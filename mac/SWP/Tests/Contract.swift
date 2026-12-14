@@ -21,6 +21,7 @@ enum Contract {
             precondition(Eyewear(identity: Data(invalid.utf8)) == nil)
         }
         PoseChecks.run()
+        try await LinkChecks.run()
         try await VirtualRigChecks.run()
         try RigChecks.run(directory)
         try await AnalysisChecks.run(directory)
