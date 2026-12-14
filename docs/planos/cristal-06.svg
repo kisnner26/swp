@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1780" height="1060" viewBox="0 0 1780 1060">
+<title>cristal 06 · boceto axonométrico</title>
+<desc>una montura de 144 por 41 mm, vanos de 52 por 31, separación de 22 y patillas de 140 mm proyectados. diseño preliminar.</desc>
+<defs>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#858375" stroke-width=".65"/></pattern>
+<pattern id="ink" width=".91" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V3 M.32 0V3" stroke="#17212a" stroke-width=".13"/></pattern>
+<linearGradient id="glass" x2=".22" y2="1"><stop stop-color="#1d3037"/><stop offset=".42" stop-color="#788b8a"/><stop offset=".83" stop-color="#d4d9cb"/><stop offset="1" stop-color="#96a7a6"/></linearGradient>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#fffdf2"/><stop offset=".25" stop-color="#a4aaa6"/><stop offset=".48" stop-color="#fffef6"/><stop offset="1" stop-color="#737c79"/></linearGradient>
+<path id="frame" fill-rule="evenodd" d="M0 3 Q0 0 5 0 L49 0 Q58 0 66 3 Q72 5 78 3 Q86 0 95 0 L139 0 Q144 0 144 3 L144 11 L140 14 L137 32 Q135 41 126 41 L98 41 Q86 41 82 30 L77 16 Q72 9 67 16 L62 30 Q58 41 46 41 L18 41 Q9 41 7 32 L4 14 L0 11 Z M9 10 Q9 5 15 5 L52 5 Q61 5 61 12 L55 29 Q53 36 44 36 L21 36 Q13 36 12 28 Z M135 10 Q135 5 129 5 L92 5 Q83 5 83 12 L89 29 Q91 36 100 36 L123 36 Q131 36 132 28 Z"/>
+<path id="arm" d="M0 2 Q0 0 2 0 L60 0 L95 3 Q111 3 123 12 L138 23 Q140 24 140 26 Q140 29 137 29 L119 19 Q109 14 95 14 L2 14 Q0 14 0 12 Z"/>
+<path id="lens" d="M9 10 Q9 5 15 5 L52 5 Q61 5 61 12 L55 29 Q53 36 44 36 L21 36 Q13 36 12 28 Z"/>
+<clipPath id="mask"><use xlink:href="#lens"/></clipPath>
+<g id="optic">
+<use xlink:href="#lens" fill="url(#glass)"/>
+<g clip-path="url(#mask)" stroke="none">
+<path d="M5 37L30 3H41L16 37ZM18 37L43 3H45L20 37ZM37 37L62 3H64L39 37Z" fill="white" opacity=".26"/>
+<rect width="62" height="37" fill="url(#ink)" opacity=".52"/>
+<use xlink:href="#lens" fill="none" stroke="#15212a" stroke-width="2.1"/>
+<use xlink:href="#lens" transform="translate(.7 .8)" fill="none" stroke="#fffbea" stroke-width=".17"/>
+</g>
+<path d="M5 20.5H65M35 2V39" stroke="#fffcef" stroke-width=".13" stroke-dasharray="3 .6 .4 .6"/>
+<circle cx="35" cy="20.5" r="1" fill="none" stroke="#fffcef" stroke-width=".14"/>
+</g>
+<g id="shell">
+<use xlink:href="#arm" transform="translate(-2 -.5)" fill="#495056"/>
+<path d="M-8 -1.5H51L86 1.5Q102 1.5 114 10.5L130 22L138 23L123 12Q111 3 95 3L60 0H1Z" fill="url(#steel)"/>
+<use xlink:href="#arm" fill="#e9e6d9"/>
+<use xlink:href="#arm" fill="url(#ink)" opacity=".6"/>
+<path d="M1 1H60L95 4Q111 4 123 13L139 25M0 13H95Q109 13 119 18L138 28" fill="none" stroke-width=".17"/>
+<path d="M58 0V14M60 0V14M62 .2V14M95 3V14" stroke-width=".16"/>
+<path d="M112 9Q116 9 123 14L137 24Q140 28 135 26L118 17Q107 13 112 9Z" fill="#243238"/>
+<path d="M114 11L135 24M117 14L130 22" stroke="#abaea1" stroke-width=".18"/>
+</g><g id="side"><use xlink:href="#shell"/><rect x="3" y="2" width="54" height="10" rx="2" fill="#354043"/>
+<rect x="4" y="3" width="52" height="8" rx="1" stroke="#c9cbbd" fill="none" stroke-width=".12"/>
+<rect x="11" y="5" width="11" height="4" rx="2" fill="#f07837"/>
+<path d="M13 6H20" stroke="#fff4cf" stroke-width=".3"/>
+<g transform="translate(33 7)">
+<circle r="5.6" fill="#111c21"/>
+<circle r="5" fill="url(#steel)"/>
+<path stroke-width=".22" d="M4.200 0.000L5.000 0.000 M4.164 0.548L4.957 0.653 M4.057 1.087L4.830 1.294 M3.880 1.607L4.619 1.913 M3.637 2.100L4.330 2.500 M3.332 2.557L3.967 3.044 M2.970 2.970L3.536 3.536 M2.557 3.332L3.044 3.967 M2.100 3.637L2.500 4.330 M1.607 3.880L1.913 4.619 M1.087 4.057L1.294 4.830 M0.548 4.164L0.653 4.957 M-0.000 4.200L-0.000 5.000 M-0.548 4.164L-0.653 4.957 M-1.087 4.057L-1.294 4.830 M-1.607 3.880L-1.913 4.619 M-2.100 3.637L-2.500 4.330 M-2.557 3.332L-3.044 3.967 M-2.970 2.970L-3.536 3.536 M-3.332 2.557L-3.967 3.044 M-3.637 2.100L-4.330 2.500 M-3.880 1.607L-4.619 1.913 M-4.057 1.087L-4.830 1.294 M-4.164 0.548L-4.957 0.653 M-4.200 -0.000L-5.000 -0.000 M-4.164 -0.548L-4.957 -0.653 M-4.057 -1.087L-4.830 -1.294 M-3.880 -1.607L-4.619 -1.913 M-3.637 -2.100L-4.330 -2.500 M-3.332 -2.557L-3.967 -3.044 M-2.970 -2.970L-3.536 -3.536 M-2.557 -3.332L-3.044 -3.967 M-2.100 -3.637L-2.500 -4.330 M-1.607 -3.880L-1.913 -4.619 M-1.087 -4.057L-1.294 -4.830 M-0.548 -4.164L-0.653 -4.957 M0.000 -4.200L0.000 -5.000 M0.548 -4.164L0.653 -4.957 M1.087 -4.057L1.294 -4.830 M1.607 -3.880L1.913 -4.619 M2.100 -3.637L2.500 -4.330 M2.557 -3.332L3.044 -3.967 M2.970 -2.970L3.536 -3.535 M3.332 -2.557L3.967 -3.044 M3.637 -2.100L4.330 -2.500 M3.880 -1.607L4.619 -1.913 M4.057 -1.087L4.830 -1.294 M4.164 -0.548L4.957 -0.653 "/>
+<circle r="4" fill="#263337" stroke="#ee7836" stroke-width=".5"/>
+<circle r="2.9" stroke="#dedfd1" stroke-width=".13" fill="none"/>
+<path d="M0 -3V-1" stroke="#fff" stroke-width=".45"/>
+</g>
+<path d="M43 5V9M45 5V9M47 5V9M49 5V9M51 5V9" stroke="#b5bdb2" stroke-width=".52"/>
+<rect x="0" y="1" width="8" height="12" rx="1" fill="url(#steel)"/>
+<path d="M0 4H8M0 10H8M2 1V13M6 1V13" stroke-width=".2"/>
+<circle cx="4" cy="7" r="1.55" fill="#faf4e3"/><path d="M3 8L5 6"/>
+</g>
+</defs>
+<rect width="1780" height="1060" fill="#f6f3e9"/>
+<rect width="1780" height="1060" fill="url(#grid)" opacity=".32"/>
+<g fill="none" stroke="#495250" opacity=".5" stroke-width="1.3">
+<path d="M50 392L1130 645M60 702L1100 945M82 425L835 70M900 670L1720 282M118 362V760M1011 560V970"/>
+<path stroke-dasharray="17 6 3 6" d="M60 550L1110 796M564 515L1230 200M564 470V885M45 383L1110 638M891 680L1730 284"/>
+</g>
+<g stroke="#182528" stroke-width=".37" stroke-linejoin="round">
+<use xlink:href="#shell" transform="matrix(4.45 -2.1 0 7.5 164 409)"/>
+<use xlink:href="#side" transform="matrix(4.45 -2.1 0 7.5 1011 617)"/>
+<g transform="matrix(6.2 1.45 0 7.5 118 408)">
+<use xlink:href="#frame" transform="translate(3.6 -2)" fill="#293638"/>
+<use xlink:href="#frame" transform="translate(2.9 -1.65)" fill="url(#steel)" stroke-width=".18"/>
+<use xlink:href="#frame" transform="translate(1.6 -.95)" fill="#dbdbce" stroke-width=".15"/>
+<use xlink:href="#frame" transform="translate(.7 -.43)" fill="url(#ink)" stroke-width=".13"/>
+<use xlink:href="#optic"/><use xlink:href="#optic" transform="translate(144 0) scale(-1 1)"/>
+<use xlink:href="#frame" fill="#ede9db" stroke-width=".54"/>
+<use xlink:href="#frame" fill="url(#ink)" opacity=".63"/>
+<use xlink:href="#frame" transform="translate(-.42 .41)" fill="none" stroke-width=".13"/>
+<path d="M1 10V4Q1 1 5 1H49Q58 1 66 4Q72 6 78 4Q86 1 95 1H139Q143 1 143 4V10M5 14L8 32Q10 40 18 40H46Q57 40 61 30L66 16Q72 7 78 16L83 30Q87 40 98 40H126Q134 40 136 32L139 14" fill="none" stroke-width=".2"/>
+<path d="M2 6H7V8H2ZM137 6H142V8H137Z" fill="url(#steel)"/>
+</g></g>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="#1b292b">
+<text x="76" y="105" font-size="75" font-weight="700" letter-spacing="-4">cristal 06</text>
+<text x="80" y="151" font-size="23" letter-spacing="4">swp  /  diseño industrial</text>
+<text x="1700" y="995" text-anchor="end" font-size="25">estudio de forma   /   cotas nominales en mm</text>
+<g stroke="#ad4723" fill="none" stroke-width="1.7">
+<path d="M118 725V793M1011 937V1002M118 768L1011 977M118 397H49M118 715H49M69 397V715M1011 592V515M1634 475V221M1011 545L1634 251"/>
+<path d="M496 523V424M633 555V456M955 597V531M496 446L955 553"/>
+<path d="M1158 603V775H1340M1149 603H1167M1158 594V612"/>
+</g>
+<text transform="translate(564 872) rotate(13.17)" text-anchor="middle" y="10" font-size="30" font-weight="600" fill="#aa4222" stroke="#f6f3e9" stroke-width="14" paint-order="stroke">144</text>
+<text transform="translate(69 556) rotate(-90)" text-anchor="middle" y="10" font-size="30" font-weight="600" fill="#aa4222" stroke="#f6f3e9" stroke-width="14" paint-order="stroke">41</text>
+<text transform="translate(1322 398) rotate(-25.26)" text-anchor="middle" y="10" font-size="30" font-weight="600" fill="#aa4222" stroke="#f6f3e9" stroke-width="14" paint-order="stroke">140 proyectados</text>
+<text transform="translate(794 515) rotate(13.17)" text-anchor="middle" y="10" font-size="30" font-weight="600" fill="#aa4222" stroke="#f6f3e9" stroke-width="14" paint-order="stroke">52</text>
+<text transform="translate(564 462) rotate(13.17)" text-anchor="middle" y="10" font-size="30" font-weight="600" fill="#aa4222" stroke="#f6f3e9" stroke-width="14" paint-order="stroke">22</text>
+<path d="M111 776l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M1004 985l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M62 405l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M62 723l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M1004 553l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M1627 259l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M948 561l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M489 454l14 -16" stroke="#ae4723" stroke-width="3"/>
+<path d="M626 486l14 -16" stroke="#ae4723" stroke-width="3"/>
+<text x="1355" y="784" font-size="29" fill="#aa4222">selector ø 10</text>
+</g></svg>

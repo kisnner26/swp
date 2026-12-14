@@ -2,9 +2,9 @@
 
 swp combina gafas de obturación activa, una app propia y un estuche modular. el objetivo es poder programar en una biblioteca o un espacio compartido, leer una ventana del mac con privacidad y dictar instrucciones a un agente sin hablar a volumen normal.
 
-![concepto de las gafas con rueda lateral, estuche con pantalla y módulo extraíble](docs/planos/multiherramienta.png)
+[![boceto acotado de cristal 06 con frontal de 144 × 41 mm y patillas de 140 mm proyectados](docs/planos/cristal-06.svg)](docs/planos/cristal-06.svg)
 
-**fase 0 · validación óptica pendiente.** la imagen muestra el concepto industrial. falta demostrar cuánto contraste recuperan las gafas y qué parte del murmullo entiende una persona cercana. no usar con información confidencial.
+**fase 0 · validación óptica pendiente.** el [plano frontal](docs/planos/r06/02-frontal.svg) define dos vanos de 52 × 31 mm separados por 22 mm. falta demostrar cuánto contraste recuperan las gafas y qué parte del murmullo entiende una persona cercana. no usar con información confidencial.
 
 ## mis gafas
 
