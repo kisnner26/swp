@@ -1,20 +1,6 @@
 import SceneKit
 
-enum Eyewear: String, CaseIterable {
-    case sun = "sol"
-    case clear = "transparentes"
-    case round = "redondas"
-    case pilot = "aviador"
-
-    var name: String {
-        switch self {
-        case .sun: "cristal 06"
-        case .clear: "aire 01"
-        case .round: "órbita 02"
-        case .pilot: "horizonte 03"
-        }
-    }
-
+extension Eyewear {
     var finish: NSColor {
         switch self {
         case .sun: .init(white: 0.115, alpha: 1)

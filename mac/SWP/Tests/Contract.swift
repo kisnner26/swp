@@ -14,6 +14,12 @@ enum Contract {
         precondition(battery.glasses == 79 && battery.chargingCase == 92)
         for _ in 0..<100 { battery.advance() }
         precondition(!battery.canCharge && battery.glasses == 100 && battery.chargingCase == 81)
+        for model in Eyewear.allCases {
+            precondition(Eyewear(identity: Data(model.code.utf8)) == model)
+        }
+        for invalid in ["", "SWP-C06x", "SWP0", "SWP-X99"] {
+            precondition(Eyewear(identity: Data(invalid.utf8)) == nil)
+        }
         PoseChecks.run()
         try await VirtualRigChecks.run()
         try RigChecks.run(directory)
