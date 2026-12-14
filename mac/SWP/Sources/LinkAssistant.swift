@@ -4,6 +4,10 @@ struct LinkAssistant: View {
     @ObservedObject var link: GlassesLink
     let current: Eyewear
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var motion: CGFloat = 1
+    @State private var angle: CGFloat = 0
+    @GestureState private var drag: CGFloat = 0
     @State private var sample: Eyewear
     @State private var step = 0
     @State private var action = false
@@ -44,21 +48,57 @@ struct LinkAssistant: View {
             }
             Text(model.name).font(.largeTitle.weight(.semibold))
             Text(model.code + "   ·   " + model.rawValue).font(.callout.monospaced()).foregroundStyle(.secondary)
-            GlassesViewer(yaw: guide && action && step == 0 ? -0.9 : -0.2,
-                          pitch: guide && action && step == 0 ? 0.32 : 0.13,
-                          time: guide && action && step == 3 ? 2 : (guide && action && [0,4].contains(step) ? 0 : 1),
-                          component: guide && action && step == 4 ? GlassesScene.overview : nil,
+            GlassesViewer(yaw: angle + drag - 0.2 - max(0, 1 - motion) * 0.55,
+                          pitch: 0.13 + abs(1 - motion) * 0.22,
+                          time: motion,
+                          component: guide && step == 4 && motion == 0 ? GlassesScene.overview : nil,
                           spread: 0.5, zoom: 1, style: model,
                           tintIndex: guide && action && step == 1 ? 1 : 0,
-                          activeMic: guide && action && step == 2, charging: guide && action && step == 3)
+                          activeMic: guide && action && step == 2, charging: motion == 2)
                 .frame(height: 185)
                 .allowsHitTesting(false)
+                .overlay {
+                    Color.clear.contentShape(Rectangle())
+                        .gesture(DragGesture().updating($drag) { value, offset, _ in
+                            offset = value.translation.width / 110
+                        }.onEnded { angle += $0.translation.width / 110 })
+                }
+                .accessibilityLabel("modelo tridimensional de " + model.name)
+                .onChange(of: step) { angle = 0 }
+                .task(id: destination) { await animate(to: destination) }
+            Text("arrastra para girar").font(.caption).foregroundStyle(.secondary)
             if guide { tour } else { pairing }
         }
         .multilineTextAlignment(.center)
         .padding(26).frame(width: 530)
         .preferredColorScheme(.light).tint(.black)
+        .onChange(of: link.phase) {
+            if case .failure = link.phase { guide = false; action = false; step = 0 }
+        }
         .onDisappear { if link.connected == nil { link.stop() } }
+    }
+
+    private var destination: CGFloat {
+        guard guide && action else { return 1 }
+        switch step {
+        case 0, 4: return 0
+        case 3: return 2
+        default: return 1
+        }
+    }
+
+    private func animate(to end: CGFloat) async {
+        guard !reduceMotion else { motion = end; return }
+        let start = motion
+        let clock = ContinuousClock()
+        let origin = clock.now
+        while motion != end && !Task.isCancelled {
+            let elapsed = (clock.now - origin).components
+            let seconds = CGFloat(elapsed.seconds) + CGFloat(elapsed.attoseconds) / 1e18
+            let travel = seconds / (max(start, end) > 1 ? 2.4 : 1.5)
+            motion = end > start ? min(end, start + travel) : max(end, start - travel)
+            do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
+        }
     }
 
     @ViewBuilder private var pairing: some View {
@@ -137,6 +177,7 @@ struct LinkAssistant: View {
                   "abre componentes en el inicio para separar las piezas y ampliar la placa."][step])
                 .fixedSize(horizontal: false, vertical: true)
             Button(action ? "restablecer vista" : ["abrir patillas", "probar código", "mostrar indicador", "ver estuche", "ver despiece"][step]) {
+                angle = 0
                 action.toggle()
             }
             Text("demostración visual · sin órdenes al hardware").font(.caption).foregroundStyle(.secondary)
