@@ -67,6 +67,6 @@ la demo arranca activa. pulsa **perfil** para alternar entre lectura, código y 
 
 **patillas** anima las bisagras en secuencia. **guardar gafas** pliega la montura, la coloca dentro y cierra la tapa antes de iniciar la carga simulada. **retirar gafas** invierte la secuencia. con reducir movimiento de macos se muestra directamente el estado final.
 
-**componentes** abre las patillas y hace transparente la carcasa. selecciona procesador, batería o micrófono para resaltar la pieza. la distribución es conceptual y no demuestra que los módulos quepan en el prototipo.
+**componentes** abre un corte 3d de la patilla derecha. elige placa completa, procesador, batería o micrófono. arrastra para girar, ajusta el aumento y pulsa **centrar** para recuperar el encuadre. la distribución y las inscripciones son conceptuales. las pistas no representan un circuito validado para fabricación.
 
 **datos guardados** permite guardar el perfil de demostración en las preferencias locales del mac, olvidarlo o consultar un json exportado. solo se conserva el nombre del perfil elegido al pulsar guardar. no hay lectura de memoria física de las gafas.
