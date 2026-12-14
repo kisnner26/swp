@@ -11,7 +11,6 @@ struct Dashboard: View {
     @State private var reportID = UUID()
     @State private var reading = false
     @State private var issue: String?
-    @ScaledMetric private var titleSize = 32
     private let lemon = Color(red: 1, green: 0.95, blue: 0.39)
 
     var body: some View {
@@ -21,6 +20,7 @@ struct Dashboard: View {
                 Divider().frame(height: 18).padding(.horizontal, 8)
                 Text(report == nil ? "mis gafas" : "laboratorio óptico").foregroundStyle(.secondary)
                 Spacer()
+                if report == nil { Button("ver ejemplo", action: showExample).disabled(reading) }
                 Button("usb", systemImage: "cable.connector") { usb = true }
                     .keyboardShortcut("u").disabled(reading)
                     .help("capturar o simular un ensayo usb")
@@ -41,14 +41,15 @@ struct Dashboard: View {
                     ReportView(report: report, maps: maps, export: export, close: clear)
                         .id(reportID)
                 } else {
-                    cover
+                    DevicePanel()
                 }
             }
             .padding(.horizontal, 28)
             .padding(.bottom, 20)
         }
-        .background(Color(white: 0.075))
-        .tint(lemon)
+        .background(Color(white: report == nil ? 0.965 : 0.075))
+        .environment(\.colorScheme, report == nil ? .light : .dark)
+        .tint(report == nil ? .black : lemon)
         .overlay { if reading { ProgressView("leyendo informe…").padding().background(.regularMaterial, in: Capsule()) } }
         .sheet(isPresented: $usb) {
             USBCaptureView { result in
@@ -73,31 +74,6 @@ struct Dashboard: View {
             Button("cerrar", role: .cancel) {}
         } message: {
             Text(issue ?? "")
-        }
-    }
-
-    private var cover: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            DevicePanel()
-            HStack {
-                VStack(alignment: .leading, spacing: 9) {
-                    Text("laboratorio óptico").font(.system(.callout, design: .monospaced)).foregroundStyle(lemon)
-                    Text("contraste óptico").font(.system(size: titleSize, weight: .light, design: .rounded))
-                    Text("analiza las tres posiciones del banco óptico.")
-                        .foregroundStyle(.secondary)
-                }
-                Spacer()
-                Button("ver ejemplo", action: showExample)
-                    .buttonStyle(.bordered).buttonBorderShape(.capsule).controlSize(.large)
-                    .disabled(reading)
-                Button("analizar capturas", systemImage: "folder.badge.plus", action: beginSession)
-                    .buttonStyle(.borderedProminent).buttonBorderShape(.capsule)
-                    .controlSize(.extraLarge)
-                    .disabled(reading)
-            }
-            Divider()
-            Text("criterio de referencia     /     contraste ≥ 0,60     ·     apertura ≥ 2,5 ms     ·     3 de 3 posiciones")
-                .font(.callout).foregroundStyle(.secondary)
         }
     }
 

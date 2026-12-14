@@ -59,6 +59,17 @@ final class GlassesScene {
             material.reflective.contents = studio
             material.reflective.intensity = material === shell ? 0.12 : 0.32
         }
+        let coating = NSImage(size: NSSize(width: 512, height: 512))
+        coating.lockFocus()
+        let tones: [CGFloat] = [0.46, 0.18, 0.32, 0.6, 0.95]
+        NSGradient(colors: tones.map { NSColor(white: $0, alpha: 1) })?
+            .draw(in: NSRect(x: 0, y: 0, width: 512, height: 512), angle: 68)
+        NSGraphicsContext.current?.cgContext.concatenate(CGAffineTransform(a: 1, b: 0, c: 0.42, d: 1, tx: -210, ty: 0))
+        NSColor(white: 1, alpha: 0.21).setFill()
+        NSRect(x: 270, y: 0, width: 72, height: 512).fill()
+        NSRect(x: 355, y: 0, width: 12, height: 512).fill()
+        coating.unlockFocus()
+        lenses.multiply.contents = coating
         construct()
     }
 

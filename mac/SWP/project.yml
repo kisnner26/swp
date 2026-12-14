@@ -11,8 +11,6 @@ targets:
       - Example.json
       - SWP.icns
       - Sources
-      - path: ../../docs/planos/multiherramienta.png
-        buildPhase: resources
       - path: ../../docs/planos/r06/cristal-06.pdf
         buildPhase: resources
     info:
