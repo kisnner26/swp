@@ -62,3 +62,11 @@ la tabla resta el contraste de referencia al actual en cada posición. usa la ap
 arrastra la montura para girarla o elige frente, lateral y arriba. el visor usa los contornos de cristal 06 con espesores y bisagras ilustrativos. la vista lateral abre las patillas si las gafas están fuera del estuche.
 
 la demo arranca activa. pulsa **perfil** para alternar entre lectura, código y descanso. el tinte cambia con el perfil. el indicador naranja representa el micrófono simulado y el verde indica carga. guardar las gafas pliega las patillas y silencia el micrófono. desactivar la demo oculta los porcentajes. el visor no graba audio ni envía órdenes al hardware.
+
+### estuche, componentes y datos
+
+**patillas** anima las bisagras en secuencia. **guardar gafas** pliega la montura, la coloca dentro y cierra la tapa antes de iniciar la carga simulada. **retirar gafas** invierte la secuencia. con reducir movimiento de macos se muestra directamente el estado final.
+
+**componentes** abre las patillas y hace transparente la carcasa. selecciona procesador, batería o micrófono para resaltar la pieza. la distribución es conceptual y no demuestra que los módulos quepan en el prototipo.
+
+**datos guardados** permite guardar el perfil de demostración en las preferencias locales del mac, olvidarlo o consultar un json exportado. solo se conserva el nombre del perfil elegido al pulsar guardar. no hay lectura de memoria física de las gafas.
