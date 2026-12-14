@@ -12,7 +12,7 @@ final class GlassesScene {
     private var guides = [SCNNode]()
     static let overview = 4
 
-    func inspect(_ index: Int?, zoom: CGFloat, spread: CGFloat = 0.6) {
+    func inspect(_ index: Int?, zoom: CGFloat, spread: CGFloat = 0) {
         let overview = index == Self.overview
         let detail = index != nil && !overview
         inspection.isHidden = !detail
@@ -22,10 +22,10 @@ final class GlassesScene {
             inspection.addChildNode(module)
             for arm in arms {
                 let board = module.clone()
-                board.eulerAngles = .init(-CGFloat.pi / 2, CGFloat.pi / 2, 0)
+                board.eulerAngles.y = .pi / 2
                 arm.addChildNode(board)
                 boards.append(board)
-                for depth: CGFloat in [-10, -96] {
+                for depth: CGFloat in [-10, -88] {
                     let line = SCNNode(geometry: SCNCylinder(radius: 0.16, height: 1))
                     line.geometry?.firstMaterial?.diffuse.contents = NSColor.systemTeal
                     line.position.z = depth
@@ -34,9 +34,16 @@ final class GlassesScene {
                 }
             }
         }
+        for temple in temples { temple.opacity = overview ? 0.2 : 1 }
         for (i, board) in boards.enumerated() {
             board.isHidden = !overview
-            board.position = .init((i == 0 ? -1 : 1) * 46 * spread, 15 + 29 * spread, -5)
+            let side: CGFloat = i == 0 ? -1 : 1
+            board.eulerAngles.x = -spread * .pi / 2
+            board.eulerAngles.y = side * .pi / 2
+            board.scale.x = side * 0.9
+            board.scale.y = 0.82 * temples[i].scale.y + spread * (1 - 0.82 * temples[i].scale.y)
+            board.scale.z = 0.85
+            board.position = .init(side * 46 * spread, 14 + 29 * spread, -5)
         }
         for (i, guide) in guides.enumerated() {
             guide.isHidden = !overview || spread < 0.25
@@ -45,7 +52,7 @@ final class GlassesScene {
             guide.scale.y = hypot(x, rise)
             guide.eulerAngles.z = -atan2(x, rise)
             guide.position.x = x / 2
-            guide.position.y = 15 + rise / 2
+            guide.position.y = 14 + rise / 2
         }
         for front in fronts.values {
             for node in front.childNodes where node.geometry?.firstMaterial === lenses {
@@ -54,13 +61,9 @@ final class GlassesScene {
         }
         guard let index else { return }
         if overview {
-            frame.position = .init(0, -10 * spread, 74 - 9 * spread)
-            for arm in arms { arm.eulerAngles.y = 0 }
-            shell.diffuse.contents = NSColor(srgbRed: 0.65, green: 0.77, blue: 0.84, alpha: 1)
-            shell.transparency = 0.52
-            lenses.transparency = 0.86
-            lenses.diffuse.contents = NSColor(srgbRed: 0.28, green: 0.78, blue: 0.98, alpha: 1)
-            camera.camera?.orthographicScale = Double((78 + 20 * spread) / zoom)
+            if let optics = camera.camera {
+                optics.orthographicScale = (optics.orthographicScale + Double(25 * spread)) / Double(zoom)
+            }
         } else {
             inspection.position.x = -CGFloat([19, 76, 43, 49][index])
             camera.camera?.orthographicScale = Double([9.5, 13, 8.8, 25][index] / zoom)

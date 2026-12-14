@@ -13,11 +13,13 @@ struct DevicePanel: View {
     @State private var time: CGFloat = 1
     @State private var inside = false
     @State private var component = GlassesScene.overview
-    @State private var spread: CGFloat = 0.6
+    @State private var spread: CGFloat = 0
     @State private var zoom: CGFloat = 1
     @State private var storage = false
     private var target: CGFloat { docked ? 2 : (folded ? 1 : 0) }
     private var moving: Bool { time != target }
+    @State private var savedAngle: (CGFloat, CGFloat) = (0, 0.08)
+    private var detail: Bool { inside && component != GlassesScene.overview }
     @State private var yaw: CGFloat = 0
     @State private var pitch: CGFloat = 0.08
     @GestureState private var translation = CGSize.zero
@@ -31,7 +33,7 @@ struct DevicePanel: View {
                 battery("estuche", charge.chargingCase)
             }
             .font(.headline).monospacedDigit()
-            if !inside {
+            if !detail {
                 Picker("modelo", selection: $style) {
                     ForEach(Eyewear.allCases, id: \.self) { option in
                         Text(option.rawValue).tag(option)
@@ -49,9 +51,9 @@ struct DevicePanel: View {
                               charging: docked && !moving && charge.canCharge)
                     .allowsHitTesting(false)
             }
-            .frame(height: inside ? 298 : 238)
+            .frame(height: detail ? 298 : 238)
             .background {
-                if inside {
+                if detail {
                     RoundedRectangle(cornerRadius: 24).fill(RadialGradient(colors: [Color(white: 0.31), Color(white: 0.075)], center: .center, startRadius: 0, endRadius: 330))
                 }
             }
@@ -90,8 +92,15 @@ struct DevicePanel: View {
             HStack {
                 Button(inside ? "ver exterior" : "componentes", systemImage: "square.3.layers.3d") {
                     inside.toggle()
-                    if inside { component = GlassesScene.overview; centerPart() }
-                    else { yaw = 0; pitch = 0.08 }
+                    if inside {
+                        component = GlassesScene.overview
+                        spread = 0
+                        zoom = 1
+                        if folded { folded = false; yaw = -0.62; pitch = 0.3 }
+                    } else if component != GlassesScene.overview {
+                        (yaw, pitch) = savedAngle
+                        component = GlassesScene.overview
+                    }
                 }.disabled(docked || moving)
                 Button("datos guardados", systemImage: "internaldrive") { storage = true }
             }
@@ -104,7 +113,13 @@ struct DevicePanel: View {
                     Text("batería").tag(1)
                     Text("micrófono").tag(2)
                 }.pickerStyle(.segmented).labelsHidden()
-                .onChange(of: component) { centerPart() }
+                .onChange(of: component) { previous, next in
+                    if previous == GlassesScene.overview { savedAngle = (yaw, pitch) }
+                    if next == GlassesScene.overview {
+                        (yaw, pitch) = savedAngle
+                        zoom = 1
+                    } else { centerPart() }
+                }
                 Text(["u1 · control y sincronización óptica", "b01 · celda, envoltura y conexión flexible", "m1 · puerto acústico y malla protectora", "conjunto · placa de control y alimentación", "despiece conceptual · lentes, frontal, bisagras, placas, micrófonos y baterías"][component])
                     .font(.callout)
             }
@@ -177,7 +192,7 @@ struct DevicePanel: View {
     private func centerPart() {
         yaw = component == GlassesScene.overview ? -0.32 : -0.12
         pitch = component == GlassesScene.overview ? 0.68 : 0.26
-        spread = 0.6
+        spread = 0
         zoom = 1
     }
 
