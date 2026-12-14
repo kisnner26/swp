@@ -69,7 +69,7 @@ la demo arranca activa. pulsa **perfil** para alternar entre lectura, código y 
 
 **patillas** anima las bisagras en secuencia. **guardar gafas** pliega la montura, la coloca dentro y cierra la tapa antes de iniciar la carga simulada. **retirar gafas** invierte la secuencia. con reducir movimiento de macos se muestra directamente el estado final.
 
-**componentes** abre **vista general** con los cristales, el frontal, las bisagras y ambas patillas. mueve **separación** para ver las placas fuera de la montura o encajadas en ella. las guías indican su posición. se representa la misma placa en ambos lados para ilustrar la distribución.
+**componentes** abre **vista general** con los cristales, el frontal, las bisagras y ambas patillas. la vista conserva el modelo exterior y el tinte elegidos. si las patillas ya están abiertas conserva el ángulo. mueve **separación** para ver las placas fuera de la montura o encajadas en ella. las guías indican su posición. se representa la misma placa en ambos lados para ilustrar la distribución.
 
 elige placa, procesador, batería o micrófono para inspeccionar la patilla derecha. arrastra para girar, ajusta el aumento y pulsa **centrar** para recuperar el encuadre. la distribución y las inscripciones son conceptuales. las pistas no representan un circuito validado para fabricación.
 
