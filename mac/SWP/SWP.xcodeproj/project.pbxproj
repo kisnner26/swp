@@ -38,6 +38,7 @@
 		F52FD88D9AA96BA1B5ADA4AE /* VirtualRig.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E53E02B45BACAD89798BF5 /* VirtualRig.swift */; };
 		F9265D6524062E691B476EE3 /* GlassesScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A4103FD4FE13A39845E4AE /* GlassesScene.swift */; };
 		F9D2CE8102DCAAD2F555D213 /* PhaseProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC0B87C1B94EB5D1EFBDEBA5 /* PhaseProfile.swift */; };
+		FF913479852F5B010D11037B /* GlassesLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858DB20D9FE0B4488424B516 /* GlassesLink.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -54,6 +55,7 @@
 		63AFA2149631D67EBAAF9522 /* ContrastMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastMap.swift; sourceTree = "<group>"; };
 		711096579CF1C6E4F2DD21D1 /* DeviceMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMemory.swift; sourceTree = "<group>"; };
 		81C6934C0DF689136ECFD63F /* PositionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionView.swift; sourceTree = "<group>"; };
+		858DB20D9FE0B4488424B516 /* GlassesLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesLink.swift; sourceTree = "<group>"; };
 		86AAB48386521C25825179B3 /* SessionSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSetup.swift; sourceTree = "<group>"; };
 		911E1122F9FC22C1FD80AD31 /* ComparisonFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonFile.swift; sourceTree = "<group>"; };
 		939E18F5322ED66648ABEDB6 /* ReportFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportFile.swift; sourceTree = "<group>"; };
@@ -135,6 +137,7 @@
 				711096579CF1C6E4F2DD21D1 /* DeviceMemory.swift */,
 				5A4AD2156E421257B79AD4C3 /* DevicePanel.swift */,
 				B561B7385A2F3EBCFCE90494 /* FrameFinish.swift */,
+				858DB20D9FE0B4488424B516 /* GlassesLink.swift */,
 				56A4103FD4FE13A39845E4AE /* GlassesScene.swift */,
 				DFDACA31F46809844492BC85 /* GlassesViewer.swift */,
 				81C6934C0DF689136ECFD63F /* PositionView.swift */,
@@ -229,6 +232,7 @@
 				F504E45EECCBCC9DF4EF9521 /* DevicePose.swift in Sources */,
 				DAF61B13EE2D053B9889E0A3 /* Eyewear.swift in Sources */,
 				2734C0C4AB925A0BFB0F76D8 /* FrameFinish.swift in Sources */,
+				FF913479852F5B010D11037B /* GlassesLink.swift in Sources */,
 				F9265D6524062E691B476EE3 /* GlassesScene.swift in Sources */,
 				11471A461EDADBDE690D7CC5 /* GlassesViewer.swift in Sources */,
 				0382F80A25C8E97ED730C242 /* NativeAnalysis.swift in Sources */,

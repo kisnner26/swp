@@ -17,6 +17,7 @@ targets:
       path: Info.plist
       properties:
         CFBundleVersion: "2"
+        NSBluetoothAlwaysUsageDescription: swp usa bluetooth para identificar tus gafas y consultar su batería cuando eliges vincularlas.
         CFBundleIconFile: SWP.icns
         NSPrincipalClass: NSApplication
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)

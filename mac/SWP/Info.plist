@@ -22,6 +22,8 @@
 	<string>2</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>swp usa bluetooth para identificar tus gafas y consultar su batería cuando eliges vincularlas.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>
