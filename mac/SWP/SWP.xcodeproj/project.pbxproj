@@ -29,6 +29,7 @@
 		7AC96EC37A4D9275014BB41C /* DevicePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4AD2156E421257B79AD4C3 /* DevicePanel.swift */; };
 		7B4EB960C589C8B6F23E1DF5 /* DeviceMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711096579CF1C6E4F2DD21D1 /* DeviceMemory.swift */; };
 		7CBB5D409A43C13D64DB591F /* DemoBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = E93E0ED5C67E354223D0F7A0 /* DemoBattery.swift */; };
+		85D8CEC167EA9A2FBEA68E5C /* Eyewear.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AFD73AC034AE1641484DD85 /* Eyewear.swift */; };
 		B1AFC47C0283249B52ABE98C /* TempleDetail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E53057EE606AFF9E53F75D6 /* TempleDetail.swift */; };
 		B335DB0D3CEAB8B2FC98986B /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D3A785F5A422E8CDEC9DDE /* ReportView.swift */; };
 		C46BEE095495ACB58D3B4C22 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573270B56D6227B32F68F538 /* ComparisonView.swift */; };
@@ -42,6 +43,7 @@
 		02D3A785F5A422E8CDEC9DDE /* ReportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportView.swift; sourceTree = "<group>"; };
 		22C40699F56E81B0019B770D /* Example.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Example.json; sourceTree = "<group>"; };
 		3BB02B54822BF15E08C7D1B8 /* USBCaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = USBCaptureView.swift; sourceTree = "<group>"; };
+		4AFD73AC034AE1641484DD85 /* Eyewear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Eyewear.swift; sourceTree = "<group>"; };
 		5422541D6DFDD909A356C493 /* RigCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RigCapture.swift; sourceTree = "<group>"; };
 		56A4103FD4FE13A39845E4AE /* GlassesScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesScene.swift; sourceTree = "<group>"; };
 		573270B56D6227B32F68F538 /* ComparisonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonView.swift; sourceTree = "<group>"; };
@@ -129,6 +131,7 @@
 				A0879F692809C1B9CE0CCB0A /* Dashboard.swift */,
 				711096579CF1C6E4F2DD21D1 /* DeviceMemory.swift */,
 				5A4AD2156E421257B79AD4C3 /* DevicePanel.swift */,
+				4AFD73AC034AE1641484DD85 /* Eyewear.swift */,
 				56A4103FD4FE13A39845E4AE /* GlassesScene.swift */,
 				DFDACA31F46809844492BC85 /* GlassesViewer.swift */,
 				81C6934C0DF689136ECFD63F /* PositionView.swift */,
@@ -221,6 +224,7 @@
 				7B4EB960C589C8B6F23E1DF5 /* DeviceMemory.swift in Sources */,
 				7AC96EC37A4D9275014BB41C /* DevicePanel.swift in Sources */,
 				F504E45EECCBCC9DF4EF9521 /* DevicePose.swift in Sources */,
+				85D8CEC167EA9A2FBEA68E5C /* Eyewear.swift in Sources */,
 				F9265D6524062E691B476EE3 /* GlassesScene.swift in Sources */,
 				11471A461EDADBDE690D7CC5 /* GlassesViewer.swift in Sources */,
 				0382F80A25C8E97ED730C242 /* NativeAnalysis.swift in Sources */,

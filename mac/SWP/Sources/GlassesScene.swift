@@ -20,10 +20,12 @@ final class GlassesScene {
     }
     let pivot = SCNNode()
     let frame = SCNNode()
+    var fronts = [Eyewear: SCNNode]()
     let lenses = SCNMaterial()
     let indicator = SCNMaterial()
     let shell = SCNMaterial()
     let metal = SCNMaterial()
+    var temples = [SCNNode]()
     var arms = [SCNNode]()
     let camera = SCNNode()
 
@@ -90,7 +92,7 @@ final class GlassesScene {
         inspection.isHidden = true
     }
 
-    private func extrude(_ path: NSBezierPath, depth: CGFloat, bevel: CGFloat, material: SCNMaterial) -> SCNNode {
+    func extrude(_ path: NSBezierPath, depth: CGFloat, bevel: CGFloat, material: SCNMaterial) -> SCNNode {
         path.flatness = 0.08
         let shape = SCNShape(path: path, extrusionDepth: depth)
         shape.chamferRadius = bevel
@@ -158,12 +160,15 @@ final class GlassesScene {
         p01.line(to: NSPoint(x: 2, y: 6.5))
         p01.quadCurve(to: NSPoint(x: 0, y: 8.5), controlPoint: NSPoint(x: 0, y: 6.5))
         p01.close()
+        let original = SCNNode()
+        fronts[.sun] = original
+        frame.addChildNode(original)
         f01.windingRule = .evenOdd
         for opening in [v01, v02] {
             f01.append(opening)
-            frame.addChildNode(extrude(opening, depth: 1.8, bevel: 0.55, material: lenses))
+            original.addChildNode(extrude(opening, depth: 1.8, bevel: 0.55, material: lenses))
         }
-        frame.addChildNode(extrude(f01, depth: 5, bevel: 1.1, material: shell))
+        original.addChildNode(extrude(f01, depth: 5, bevel: 1.1, material: shell))
         for side: CGFloat in [-1, 1] {
             let hinge = SCNNode()
             hinge.position = SCNVector3(side * 69, 0, side < 0 ? -7 : -14)
@@ -171,6 +176,7 @@ final class GlassesScene {
             arms.append(hinge)
             let arm = extrude(p01, depth: 5, bevel: 1, material: shell)
             arm.eulerAngles.y = .pi / 2
+            temples.append(arm)
             hinge.addChildNode(arm)
             let pin = SCNNode(geometry: SCNCylinder(radius: 2.8, height: 11))
             pin.geometry?.firstMaterial = metal
