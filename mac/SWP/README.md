@@ -59,6 +59,8 @@ la tabla resta el contraste de referencia al actual en cada posición. usa la ap
 
 ## mis gafas en 3d
 
+elige **sol** (cristal 06), **transparentes** (aire 01), **redondas** (órbita 02) o **aviador** (horizonte 03). la app recuerda el modelo en el mac y conserva el perfil al cambiar de montura. retira las gafas del estuche y vuelve al exterior para cambiar de modelo. las variantes son visuales y comparten el corte conceptual de la patilla de cristal 06.
+
 arrastra la montura para girarla o elige frente, lateral y arriba. el visor usa los contornos de cristal 06 con espesores y bisagras ilustrativos. la vista lateral abre las patillas si las gafas están fuera del estuche.
 
 la demo arranca activa. pulsa **perfil** para alternar entre lectura, código y descanso. el tinte cambia con el perfil. el indicador naranja representa el micrófono simulado y el verde indica carga. guardar las gafas pliega las patillas y silencia el micrófono. desactivar la demo oculta los porcentajes. el visor no graba audio ni envía órdenes al hardware.
@@ -69,4 +71,4 @@ la demo arranca activa. pulsa **perfil** para alternar entre lectura, código y 
 
 **componentes** abre un corte 3d de la patilla derecha. elige placa completa, procesador, batería o micrófono. arrastra para girar, ajusta el aumento y pulsa **centrar** para recuperar el encuadre. la distribución y las inscripciones son conceptuales. las pistas no representan un circuito validado para fabricación.
 
-**datos guardados** permite guardar el perfil de demostración en las preferencias locales del mac, olvidarlo o consultar un json exportado. solo se conserva el nombre del perfil elegido al pulsar guardar. no hay lectura de memoria física de las gafas.
+**datos guardados** permite guardar el perfil de demostración en las preferencias locales del mac, olvidarlo o consultar un json exportado. el modelo se recuerda automáticamente. el perfil se conserva al pulsar guardar. no hay lectura de memoria física de las gafas.
