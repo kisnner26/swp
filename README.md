@@ -1,6 +1,8 @@
-# swp · gafas multifunción para trabajar en público
+# swp · una multiherramienta en forma de gafas
 
-swp combina gafas de obturación activa, una app propia y un estuche modular. el objetivo es poder programar en una biblioteca o un espacio compartido, leer una ventana del mac con privacidad y dictar instrucciones a un agente sin hablar a volumen normal.
+swp es un proyecto de gafas inteligentes inspirado en la filosofía modular de flipper zero. su función principal es poder programar en público con privacidad visual y dictar instrucciones a claude o codex en voz baja.
+
+la idea es elegir una herramienta con la rueda de la patilla y confirmar con un toque. el [estuche modular](docs/architecture.md#alcance-del-sistema) ampliaría las gafas con accesorios intercambiables para controlar equipos por infrarrojos, leer etiquetas nfc de inventario y consultar sensores de banco.
 
 [![boceto acotado de cristal 06 con frontal de 144 × 41 mm y patillas de 140 mm proyectados](docs/planos/cristal-06.svg)](docs/planos/cristal-06.svg)
 
