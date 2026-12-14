@@ -6,6 +6,7 @@ struct GlassesViewer: NSViewRepresentable {
     let pitch: CGFloat
     let time: CGFloat
     let component: Int?
+    let spread: CGFloat
     let zoom: CGFloat
     let style: Eyewear
     let tintIndex: Int
@@ -41,8 +42,8 @@ struct GlassesViewer: NSViewRepresentable {
         let opened = 1 - pose.right
         let scale = 35 + opened * 13 + abs(sin(pitch)) * (14 + opened * 52)
         model.camera.camera?.orthographicScale = Double(scale + 35 * (pose.tray - pose.lid) + 10 * pose.lid)
-        model.inspect(component, zoom: zoom)
         model.select(style, profile: tintIndex)
+        model.inspect(component, zoom: zoom, spread: spread)
         let light: NSColor = charging ? .systemGreen : (activeMic ? .systemOrange : .darkGray)
         model.indicator.diffuse.contents = light
         model.indicator.emission.contents = light

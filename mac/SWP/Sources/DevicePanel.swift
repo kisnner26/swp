@@ -12,7 +12,8 @@ struct DevicePanel: View {
     @State private var folded = true
     @State private var time: CGFloat = 1
     @State private var inside = false
-    @State private var component = 0
+    @State private var component = GlassesScene.overview
+    @State private var spread: CGFloat = 0.6
     @State private var zoom: CGFloat = 1
     @State private var storage = false
     private var target: CGFloat { docked ? 2 : (folded ? 1 : 0) }
@@ -44,7 +45,7 @@ struct DevicePanel: View {
                     .frame(width: 375, height: 18).blur(radius: 11).offset(y: 84)
                 GlassesViewer(yaw: yaw + translation.width / 120,
                               pitch: min(1, max(-0.65, pitch + translation.height / 160)),
-                              time: time, component: inside ? component : nil, zoom: zoom, style: style, tintIndex: profile, activeMic: !muted,
+                              time: time, component: inside ? component : nil, spread: spread, zoom: zoom, style: style, tintIndex: profile, activeMic: !muted,
                               charging: docked && !moving && charge.canCharge)
                     .allowsHitTesting(false)
             }
@@ -69,7 +70,13 @@ struct DevicePanel: View {
                         .accessibilityLabel("aumento del componente")
                     Button("centrar") { centerPart() }
                     Spacer()
-                    Text("patilla derecha · concepto").foregroundStyle(.secondary)
+                    if component == GlassesScene.overview {
+                        Text("separación")
+                        Slider(value: $spread, in: 0...1).frame(width: 125)
+                            .accessibilityLabel("separación del despiece")
+                    } else {
+                        Text("patilla derecha · concepto").foregroundStyle(.secondary)
+                    }
                 }.font(.callout)
             } else {
                 HStack(spacing: 18) {
@@ -83,7 +90,7 @@ struct DevicePanel: View {
             HStack {
                 Button(inside ? "ver exterior" : "componentes", systemImage: "square.3.layers.3d") {
                     inside.toggle()
-                    if inside { centerPart() }
+                    if inside { component = GlassesScene.overview; centerPart() }
                     else { yaw = 0; pitch = 0.08 }
                 }.disabled(docked || moving)
                 Button("datos guardados", systemImage: "internaldrive") { storage = true }
@@ -91,13 +98,14 @@ struct DevicePanel: View {
             .buttonStyle(.bordered)
             if inside {
                 Picker("componente", selection: $component) {
-                    Text("placa completa").tag(3)
+                    Text("vista general").tag(GlassesScene.overview)
+                    Text("placa").tag(3)
                     Text("procesador").tag(0)
                     Text("batería").tag(1)
                     Text("micrófono").tag(2)
                 }.pickerStyle(.segmented).labelsHidden()
                 .onChange(of: component) { centerPart() }
-                Text(["u1 · control y sincronización óptica", "b01 · celda, envoltura y conexión flexible", "m1 · puerto acústico y malla protectora", "conjunto · placa de control y alimentación"][component])
+                Text(["u1 · control y sincronización óptica", "b01 · celda, envoltura y conexión flexible", "m1 · puerto acústico y malla protectora", "conjunto · placa de control y alimentación", "despiece conceptual · lentes, frontal, bisagras, placas, micrófonos y baterías"][component])
                     .font(.callout)
             }
             if !inside {
@@ -167,8 +175,9 @@ struct DevicePanel: View {
     }
 
     private func centerPart() {
-        yaw = -0.12
-        pitch = 0.26
+        yaw = component == GlassesScene.overview ? -0.32 : -0.12
+        pitch = component == GlassesScene.overview ? 0.68 : 0.26
+        spread = 0.6
         zoom = 1
     }
 
