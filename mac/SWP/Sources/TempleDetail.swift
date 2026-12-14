@@ -132,9 +132,30 @@ final class TempleDetail {
         for x: CGFloat in [10,12,25,27,35,37,39,47,49,51] {
             for j in 0..<4 { passive(x,CGFloat(j)*0.85-1.2,j % 3 == 0) }
         }
+        reverseSide()
         processor()
         microphone()
         battery()
+    }
+
+    private func reverseSide() {
+        box(31,0,-2.44,54,10.4,0.12,mask)
+        for i in 0..<10 {
+            let y = CGFloat(i) * 0.52 - 3.94
+            let bend: CGFloat = 1.4
+            line(7,y,25,y,-2.53,0.15,trace)
+            line(25,y,28,y+bend,-2.53,0.15,trace)
+            line(28,y+bend,53,y+bend,-2.53,0.15,trace)
+            for x: CGFloat in [7, 24, 51] {
+                disc(x,x == 51 ? y+bend : y,-2.55,0.27,0.06,gold)
+                disc(x,x == 51 ? y+bend : y,-2.59,0.12,0.04,ink)
+            }
+        }
+        box(15,0,-2.62,9,7,0.18,steel,0.08)
+        box(15,0,-2.75,8,6,0.14,graphite,0.06)
+        box(59,0,-2.51,12,4,0.12,copper)
+        box(76,0,-2.48,31,9.6,0.28,steel,0.13).geometry?.firstMaterial = brushedFoil()
+        for x: CGFloat in [62,90] { box(x,0,-2.67,2,9.5,0.1,gold) }
     }
 
     private func processor() {
