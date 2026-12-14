@@ -6,8 +6,15 @@ struct DevicePanel: View {
     @State private var demo = true
     @State private var muted = true
     @State private var profile = 0
+    @AppStorage("swp.savedProfile") private var savedProfile = ""
     @State private var docked = false
     @State private var folded = true
+    @State private var time: CGFloat = 1
+    @State private var inside = false
+    @State private var component = 0
+    @State private var storage = false
+    private var target: CGFloat { docked ? 2 : (folded ? 1 : 0) }
+    private var moving: Bool { time != target }
     @State private var yaw: CGFloat = 0
     @State private var pitch: CGFloat = 0.08
     @GestureState private var translation = CGSize.zero
@@ -26,8 +33,8 @@ struct DevicePanel: View {
                     .frame(width: 375, height: 18).blur(radius: 11).offset(y: 84)
                 GlassesViewer(yaw: yaw + translation.width / 120,
                               pitch: min(1, max(-0.65, pitch + translation.height / 160)),
-                              folded: folded, tintIndex: profile, activeMic: !muted,
-                              charging: docked && charge.canCharge, animated: !reduceMotion && translation == .zero)
+                              time: time, component: inside ? component : nil, tintIndex: profile, activeMic: !muted,
+                              charging: docked && !moving && charge.canCharge)
                     .allowsHitTesting(false)
             }
             .frame(height: 258)
@@ -44,7 +51,26 @@ struct DevicePanel: View {
                 Button("lateral") { yaw = -1.22; pitch = 0.28; if !docked { folded = false } }
                 Button("arriba") { yaw = 0; pitch = 1 }
             }
-            .buttonStyle(.plain).font(.callout)
+            .buttonStyle(.plain).font(.callout).disabled(moving)
+            HStack {
+                Button(inside ? "ver exterior" : "componentes", systemImage: "square.3.layers.3d") {
+                    inside.toggle()
+                    if inside { folded = false }
+                    yaw = inside ? -1.36 : 0
+                    pitch = inside ? 0.16 : 0.08
+                }.disabled(docked || moving)
+                Button("datos guardados", systemImage: "internaldrive") { storage = true }
+            }
+            .buttonStyle(.bordered)
+            if inside {
+                Picker("componente", selection: $component) {
+                    Text("procesador").tag(0)
+                    Text("batería").tag(1)
+                    Text("micrófono").tag(2)
+                }.pickerStyle(.segmented).labelsHidden()
+                Text(["control y sincronización óptica", "alimentación de la electrónica", "entrada de voz de baja intensidad"][component] + " · ubicación conceptual")
+                    .font(.callout)
+            }
             Grid(horizontalSpacing: 14, verticalSpacing: 12) {
                 GridRow {
                     action("perfil", profiles[profile], "eyeglasses", disabled: !demo || docked) {
@@ -54,32 +80,50 @@ struct DevicePanel: View {
                            disabled: !demo || docked) { muted.toggle() }
                 }
                 GridRow {
-                    action("patillas", folded ? "abrir" : "plegar", "arrow.left.and.right", disabled: docked) {
+                    action("patillas", folded ? "abrir" : "plegar", "arrow.left.and.right", disabled: docked || inside) {
                         folded.toggle()
                         yaw = folded ? 0 : -0.42
                         pitch = folded ? 0.08 : 0.35
                     }
                     action("estuche", docked ? "retirar gafas" : "guardar gafas", "case", disabled: !demo) {
+                        inside = false
                         docked.toggle()
                         muted = true
                         folded = docked
-                        yaw = docked ? 0 : -0.42
-                        pitch = docked ? 0.08 : 0.35
+                        yaw = docked ? -0.22 : -0.42
+                        pitch = docked ? 0.32 : 0.35
                     }
                 }
             }
             .padding(.top, 10)
             HStack {
-                Toggle("demo", isOn: $demo).toggleStyle(.switch).controlSize(.small)
+                Toggle("demo", isOn: $demo).toggleStyle(.switch).controlSize(.small).disabled(moving)
                 Text(status).foregroundStyle(.secondary)
             }.font(.callout).padding(.top, 8)
         }
         .frame(maxWidth: 600)
         .frame(maxWidth: .infinity)
-        .task(id: demo && docked) {
-            while demo && docked && charge.canCharge {
+        .onAppear { profile = profiles.firstIndex(of: savedProfile) ?? 0 }
+        .sheet(isPresented: $storage) { DeviceMemory(profile: profiles[profile], demo: demo) }
+        .task(id: target) {
+            let destination = target
+            let start = time
+            if reduceMotion || start == destination { time = destination; return }
+            let clock = ContinuousClock()
+            let origin = clock.now
+            while !Task.isCancelled {
+                let elapsed = (clock.now - origin).components
+                let seconds = CGFloat(elapsed.seconds) + CGFloat(elapsed.attoseconds) / 1e18
+                let step = seconds / (start > 1 || destination > 1 ? 2.4 : 1.5)
+                time = destination > start ? min(destination, start + step) : max(destination, start - step)
+                if time == destination { return }
+                do { try await Task.sleep(for: .milliseconds(16)) } catch { return }
+            }
+        }
+        .task(id: demo && docked && !moving) {
+            while demo && docked && !moving && charge.canCharge {
                 do { try await Task.sleep(for: .seconds(2)) } catch { return }
-                guard !Task.isCancelled && demo && docked else { return }
+                guard !Task.isCancelled && demo && docked && !moving else { return }
                 charge.advance()
             }
         }
@@ -92,6 +136,7 @@ struct DevicePanel: View {
     }
 
     private var status: String {
+        if moving { return docked ? "guardando en estuche…" : (time > 1 ? "retirando gafas…" : (folded ? "plegando…" : "abriendo…")) }
         guard demo else { return "sin conexión a las gafas" }
         if docked { return charge.canCharge ? "carga simulada en curso" : "carga simulada completa" }
         return "simulación local · sin grabación ni conexión física"
@@ -122,6 +167,6 @@ struct DevicePanel: View {
             .shadow(color: .black.opacity(0.07), radius: 8, y: 4)
             .contentShape(Capsule())
         }
-        .buttonStyle(.plain).disabled(disabled).opacity(disabled ? 0.55 : 1)
+        .buttonStyle(.plain).disabled(disabled || moving).opacity(disabled ? 0.55 : 1)
     }
 }

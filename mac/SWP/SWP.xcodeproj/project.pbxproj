@@ -24,8 +24,10 @@
 		595D10C1100ED17334DC68BA /* Dashboard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0879F692809C1B9CE0CCB0A /* Dashboard.swift */; };
 		65D37DE4F8AE1AE7E48BC4E4 /* Example.json in Resources */ = {isa = PBXBuildFile; fileRef = 22C40699F56E81B0019B770D /* Example.json */; };
 		702DA10434B53F03F3967517 /* SessionSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86AAB48386521C25825179B3 /* SessionSetup.swift */; };
+		7908E024B3061A8E8A006224 /* CaseAssembly.swift in Sources */ = {isa = PBXBuildFile; fileRef = C34B999B8434F6E20E02EB91 /* CaseAssembly.swift */; };
 		7A2F7E9BC3651D32C10B6064 /* PositionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81C6934C0DF689136ECFD63F /* PositionView.swift */; };
 		7AC96EC37A4D9275014BB41C /* DevicePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4AD2156E421257B79AD4C3 /* DevicePanel.swift */; };
+		7B4EB960C589C8B6F23E1DF5 /* DeviceMemory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 711096579CF1C6E4F2DD21D1 /* DeviceMemory.swift */; };
 		7CBB5D409A43C13D64DB591F /* DemoBattery.swift in Sources */ = {isa = PBXBuildFile; fileRef = E93E0ED5C67E354223D0F7A0 /* DemoBattery.swift */; };
 		B335DB0D3CEAB8B2FC98986B /* ReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02D3A785F5A422E8CDEC9DDE /* ReportView.swift */; };
 		C46BEE095495ACB58D3B4C22 /* ComparisonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573270B56D6227B32F68F538 /* ComparisonView.swift */; };
@@ -46,6 +48,7 @@
 		61E0807F6D418C4DBAA37731 /* NativeAnalysis.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeAnalysis.swift; sourceTree = "<group>"; };
 		6306567B1D12938702A0799E /* cristal-06.pdf */ = {isa = PBXFileReference; lastKnownFileType = image.pdf; path = "cristal-06.pdf"; sourceTree = "<group>"; };
 		63AFA2149631D67EBAAF9522 /* ContrastMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastMap.swift; sourceTree = "<group>"; };
+		711096579CF1C6E4F2DD21D1 /* DeviceMemory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceMemory.swift; sourceTree = "<group>"; };
 		81C6934C0DF689136ECFD63F /* PositionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PositionView.swift; sourceTree = "<group>"; };
 		86AAB48386521C25825179B3 /* SessionSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSetup.swift; sourceTree = "<group>"; };
 		911E1122F9FC22C1FD80AD31 /* ComparisonFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonFile.swift; sourceTree = "<group>"; };
@@ -56,6 +59,7 @@
 		B03FB133C4152F9E67805775 /* OpticalReport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpticalReport.swift; sourceTree = "<group>"; };
 		B9F33E4F5E7D323C50EC1B7D /* ContrastExplorer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastExplorer.swift; sourceTree = "<group>"; };
 		BDD5437D894E1B2FBCE55A9D /* CompanionApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompanionApp.swift; sourceTree = "<group>"; };
+		C34B999B8434F6E20E02EB91 /* CaseAssembly.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaseAssembly.swift; sourceTree = "<group>"; };
 		C61AFF3F1423B82B80CF8432 /* DevicePose.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DevicePose.swift; sourceTree = "<group>"; };
 		D285356F2266D4EC94E2C9C7 /* SWP.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = SWP.icns; sourceTree = "<group>"; };
 		DFDACA31F46809844492BC85 /* GlassesViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlassesViewer.swift; sourceTree = "<group>"; };
@@ -115,11 +119,13 @@
 		FA8015669928BE874351F585 /* Sources */ = {
 			isa = PBXGroup;
 			children = (
+				C34B999B8434F6E20E02EB91 /* CaseAssembly.swift */,
 				BDD5437D894E1B2FBCE55A9D /* CompanionApp.swift */,
 				911E1122F9FC22C1FD80AD31 /* ComparisonFile.swift */,
 				573270B56D6227B32F68F538 /* ComparisonView.swift */,
 				B9F33E4F5E7D323C50EC1B7D /* ContrastExplorer.swift */,
 				A0879F692809C1B9CE0CCB0A /* Dashboard.swift */,
+				711096579CF1C6E4F2DD21D1 /* DeviceMemory.swift */,
 				5A4AD2156E421257B79AD4C3 /* DevicePanel.swift */,
 				56A4103FD4FE13A39845E4AE /* GlassesScene.swift */,
 				DFDACA31F46809844492BC85 /* GlassesViewer.swift */,
@@ -201,6 +207,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7908E024B3061A8E8A006224 /* CaseAssembly.swift in Sources */,
 				282C2C1541E26767DD07825F /* CompanionApp.swift in Sources */,
 				1ED1B582205AF38F1AA76F3D /* ComparisonFile.swift in Sources */,
 				C46BEE095495ACB58D3B4C22 /* ComparisonView.swift in Sources */,
@@ -208,6 +215,7 @@
 				2743AF8C75C3B7C0F36897C5 /* ContrastMap.swift in Sources */,
 				595D10C1100ED17334DC68BA /* Dashboard.swift in Sources */,
 				7CBB5D409A43C13D64DB591F /* DemoBattery.swift in Sources */,
+				7B4EB960C589C8B6F23E1DF5 /* DeviceMemory.swift in Sources */,
 				7AC96EC37A4D9275014BB41C /* DevicePanel.swift in Sources */,
 				F504E45EECCBCC9DF4EF9521 /* DevicePose.swift in Sources */,
 				F9265D6524062E691B476EE3 /* GlassesScene.swift in Sources */,

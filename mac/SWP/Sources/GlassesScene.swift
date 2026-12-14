@@ -4,6 +4,10 @@ import SwiftUI
 @MainActor
 final class GlassesScene {
     let scene = SCNScene()
+    let tray = SCNNode()
+    let lid = SCNNode()
+    var internals = [SCNNode]()
+    var parts = [SCNNode]()
     let pivot = SCNNode()
     let frame = SCNNode()
     let lenses = SCNMaterial()
@@ -71,6 +75,8 @@ final class GlassesScene {
         coating.unlockFocus()
         lenses.multiply.contents = coating
         construct()
+        buildCase()
+        buildInternals()
     }
 
     private func extrude(_ path: NSBezierPath, depth: CGFloat, bevel: CGFloat, material: SCNMaterial) -> SCNNode {
