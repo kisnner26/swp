@@ -5,6 +5,7 @@ struct DevicePanel: View {
     @State private var charge = DemoBattery()
     @State private var demo = true
     @State private var muted = true
+    @AppStorage("swp.eyewear") private var style = Eyewear.sun
     @State private var profile = 0
     @AppStorage("swp.savedProfile") private var savedProfile = ""
     @State private var docked = false
@@ -23,22 +24,31 @@ struct DevicePanel: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Text("cristal 06").font(.system(size: 32, weight: .semibold, design: .rounded))
+            Text(style.name).font(.system(size: 32, weight: .semibold, design: .rounded))
             HStack(spacing: 18) {
                 battery("gafas", charge.glasses)
                 battery("estuche", charge.chargingCase)
             }
             .font(.headline).monospacedDigit()
+            if !inside {
+                Picker("modelo", selection: $style) {
+                    ForEach(Eyewear.allCases, id: \.self) { option in
+                        Text(option.rawValue).tag(option)
+                    }
+                }
+                .labelsHidden().pickerStyle(.segmented)
+                .frame(maxWidth: 420).disabled(docked || moving)
+            }
             ZStack {
                 Ellipse().fill(.black.opacity(0.16))
                     .frame(width: 375, height: 18).blur(radius: 11).offset(y: 84)
                 GlassesViewer(yaw: yaw + translation.width / 120,
                               pitch: min(1, max(-0.65, pitch + translation.height / 160)),
-                              time: time, component: inside ? component : nil, zoom: zoom, tintIndex: profile, activeMic: !muted,
+                              time: time, component: inside ? component : nil, zoom: zoom, style: style, tintIndex: profile, activeMic: !muted,
                               charging: docked && !moving && charge.canCharge)
                     .allowsHitTesting(false)
             }
-            .frame(height: inside ? 298 : 258)
+            .frame(height: inside ? 298 : 238)
             .background {
                 if inside {
                     RoundedRectangle(cornerRadius: 24).fill(RadialGradient(colors: [Color(white: 0.31), Color(white: 0.075)], center: .center, startRadius: 0, endRadius: 330))
@@ -125,7 +135,7 @@ struct DevicePanel: View {
         .frame(maxWidth: 600)
         .frame(maxWidth: .infinity)
         .onAppear { profile = profiles.firstIndex(of: savedProfile) ?? 0 }
-        .sheet(isPresented: $storage) { DeviceMemory(profile: profiles[profile], demo: demo) }
+        .sheet(isPresented: $storage) { DeviceMemory(style: style, profile: profiles[profile], demo: demo) }
         .task(id: target) {
             let destination = target
             let start = time

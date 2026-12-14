@@ -7,6 +7,7 @@ struct GlassesViewer: NSViewRepresentable {
     let time: CGFloat
     let component: Int?
     let zoom: CGFloat
+    let style: Eyewear
     let tintIndex: Int
     let activeMic: Bool
     let charging: Bool
@@ -41,11 +42,7 @@ struct GlassesViewer: NSViewRepresentable {
         let scale = 35 + opened * 13 + abs(sin(pitch)) * (14 + opened * 52)
         model.camera.camera?.orthographicScale = Double(scale + 35 * (pose.tray - pose.lid) + 10 * pose.lid)
         model.inspect(component, zoom: zoom)
-        let colors = [NSColor(red: 0.30, green: 0.36, blue: 0.32, alpha: 1),
-                      NSColor(red: 0.07, green: 0.21, blue: 0.33, alpha: 1),
-                      NSColor(red: 0.39, green: 0.19, blue: 0.07, alpha: 1)]
-        model.lenses.diffuse.contents = colors[tintIndex]
-        model.lenses.transparency = tintIndex == 0 ? 0.94 : 0.84
+        model.select(style, profile: tintIndex)
         let light: NSColor = charging ? .systemGreen : (activeMic ? .systemOrange : .darkGray)
         model.indicator.diffuse.contents = light
         model.indicator.emission.contents = light

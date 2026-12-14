@@ -2,6 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct DeviceMemory: View {
+    let style: Eyewear
     let profile: String
     let demo: Bool
     @Environment(\.dismiss) private var dismiss
@@ -23,6 +24,7 @@ struct DeviceMemory: View {
             Text("solo puedes consultar datos de este mac. la demo no registra voz ni crea transcripciones.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             Divider()
+            LabeledContent("modelo local", value: style.name + " · " + style.rawValue)
             Text("perfil local").font(.headline)
             LabeledContent("guardado", value: saved.isEmpty ? "ninguno" : saved)
             HStack {
