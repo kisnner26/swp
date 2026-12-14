@@ -56,3 +56,9 @@ abre un informe con una apertura evaluable y pulsa **comparar**. elige **abrir r
 la tabla resta el contraste de referencia al actual en cada posición. usa la apertura seleccionada por el informe actual, independientemente del cursor del mapa. cuando la referencia tiene otra apertura, la app recalcula su contraste con los perfiles de fase. si faltan los perfiles y las aperturas difieren, se omite la diferencia. los criterios distintos generan una advertencia. un origen sin verificar no demuestra que haya una medición física.
 
 **exportar csv** guarda una fila por posición con la apertura en ms, ambos contrastes, la diferencia y el origen declarado de cada informe. las últimas columnas indican si se pudo igualar la apertura y si coinciden los criterios. las celdas sin valor quedan vacías. el archivo usa utf-8, coma entre campos y punto decimal. conserva los json para volver a analizar los perfiles.
+
+## mis gafas en 3d
+
+arrastra la montura para girarla o elige frente, lateral y arriba. el visor usa los contornos de cristal 06 con espesores y bisagras ilustrativos. la vista lateral abre las patillas si las gafas están fuera del estuche.
+
+la demo arranca activa. pulsa **perfil** para alternar entre lectura, código y descanso. el tinte cambia con el perfil. el indicador naranja representa el micrófono simulado y el verde indica carga. guardar las gafas pliega las patillas y silencia el micrófono. desactivar la demo oculta los porcentajes. el visor no graba audio ni envía órdenes al hardware.
