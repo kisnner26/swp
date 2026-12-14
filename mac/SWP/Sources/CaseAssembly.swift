@@ -32,23 +32,4 @@ extension GlassesScene {
         strip.geometry?.firstMaterial = indicator
     }
 
-    func buildInternals() {
-        for (index, hinge) in arms.enumerated() {
-            let assembly = SCNNode()
-            hinge.addChildNode(assembly)
-            internals.append(assembly)
-            let sign: CGFloat = index == 0 ? -1 : 1
-            block(assembly, .init(1, 8, 50), .init(0, 13, -34), .systemTeal)
-            for n in 0..<12 {
-                block(assembly, .init(1, 1, 1), .init(sign, 10, -12 - CGFloat(n) * 2), .systemYellow)
-            }
-            let chip = block(assembly, .init(2, 6, 9), .init(sign * 1.5, 14, -21), .black)
-            let cell = block(assembly, .init(3, 8, 27), .init(0, 13, -76), .lightGray, 1)
-            let mic = block(assembly, .init(2, 5, 5), .init(sign * 1.5, 13, -47), .orange)
-            for (i, part) in [chip, cell, mic].enumerated() {
-                part.name = String(i)
-                parts.append(part)
-            }
-        }
-    }
 }

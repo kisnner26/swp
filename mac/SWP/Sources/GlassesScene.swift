@@ -6,8 +6,18 @@ final class GlassesScene {
     let scene = SCNScene()
     let tray = SCNNode()
     let lid = SCNNode()
-    var internals = [SCNNode]()
-    var parts = [SCNNode]()
+    let inspection = SCNNode()
+
+    func inspect(_ index: Int?, zoom: CGFloat) {
+        inspection.isHidden = index == nil
+        frame.isHidden = index != nil
+        guard let index else { return }
+        if inspection.childNodes.isEmpty {
+            inspection.addChildNode(TempleDetail().root.flattenedClone())
+        }
+        inspection.position.x = -CGFloat([19, 76, 43, 49][index])
+        camera.camera?.orthographicScale = Double([9.5, 13, 8.8, 25][index] / zoom)
+    }
     let pivot = SCNNode()
     let frame = SCNNode()
     let lenses = SCNMaterial()
@@ -76,7 +86,8 @@ final class GlassesScene {
         lenses.multiply.contents = coating
         construct()
         buildCase()
-        buildInternals()
+        pivot.addChildNode(inspection)
+        inspection.isHidden = true
     }
 
     private func extrude(_ path: NSBezierPath, depth: CGFloat, bevel: CGFloat, material: SCNMaterial) -> SCNNode {
